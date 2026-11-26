@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Abdosrad07 — Network and Cloud Engineering</title>
+  <desc id="desc">A dark navy network-inspired banner with cyan topology lines and the motto Dream Big. Build Smart. Keep Evolving.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="1" stop-color="#0A1830"/>
+    </linearGradient>
+    <linearGradient id="line" x1="730" y1="50" x2="1160" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24D9F5" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#3978FF" stop-opacity=".32"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -370 0 1000 125)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087EAA" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#07111F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="24" fill="url(#glow)"/>
+  <path d="M0 278H1200" stroke="#18304B" stroke-width="1"/>
+  <path d="M0 300H1200" stroke="#10243A" stroke-width="1"/>
+  <g opacity=".22" stroke="#2B4965" stroke-width="1">
+    <path d="M730 0V340M790 0V340M850 0V340M910 0V340M970 0V340M1030 0V340M1090 0V340M1150 0V340"/>
+    <path d="M700 40H1200M700 100H1200M700 160H1200M700 220H1200M700 280H1200"/>
+  </g>
+  <g stroke="url(#line)" stroke-width="2" opacity=".88">
+    <path d="M830 170 935 105 1040 150 1135 78"/>
+    <path d="M935 105 955 225 1080 250 1135 188 1040 150"/>
+    <path d="M830 170 790 245 955 225"/>
+    <path d="M1040 150 1080 250"/>
+    <path d="M1135 78V188" stroke-dasharray="5 7"/>
+  </g>
+  <g fill="#07111F" stroke="#31DDF5" stroke-width="2">
+    <circle cx="830" cy="170" r="7"/><circle cx="935" cy="105" r="7"/>
+    <circle cx="1040" cy="150" r="7"/><circle cx="1135" cy="78" r="7"/>
+    <circle cx="955" cy="225" r="7"/><circle cx="1080" cy="250" r="7"/>
+    <circle cx="1135" cy="188" r="7"/><circle cx="790" cy="245" r="7"/>
+  </g>
+  <circle cx="1040" cy="150" r="18" stroke="#31DDF5" stroke-opacity=".18"/>
+  <path d="M62 64H112" stroke="#36DDF5" stroke-width="3" stroke-linecap="round"/>
+  <text x="62" y="137" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700" letter-spacing="1">ABDOSRAD07</text>
+  <text x="62" y="184" fill="#40DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="600" letter-spacing="2">NETWORK  /  CLOUD  /  NETDEVOPS</text>
+  <text x="62" y="231" fill="#B5C6D9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">Telecommunications &amp; Networking Engineering Student</text>
+  <text x="62" y="313" fill="#89A2BC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.1">DREAM BIG. BUILD SMART. KEEP EVOLVING.</text>
+  <rect x="1132" y="295" width="8" height="8" rx="2" fill="#46E6A5"/>
+  <text x="1151" y="304" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">BUILD • AUTOMATE • LEARN</text>
+</svg>
