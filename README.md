@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=850&color=35DDF5&center=true&vCenter=true&width=860&lines=Je+con%C3%A7ois+des+r%C3%A9seaux+qui+s%27exploitent+tout+seuls;NetDevOps+%C2%B7+Cloud+%C2%B7+IA+appliqu%C3%A9e+%C2%B7+Embarqu%C3%A9;Du+diagnostic+UART+au+RAG+en+streaming;Dream+Big.+Build+Smart.+Keep+Evolving." alt="NetDevOps · Cloud · IA appliquée · Embarqué" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=850&color=35DDF5&center=true&vCenter=true&width=900&lines=Je+construis+des+r%C3%A9seaux+qui+s%27exploitent+tout+seuls;NetDevOps+%C2%B7+Cloud+%C2%B7+IA+appliqu%C3%A9e+%C2%B7+Embarqu%C3%A9;Du+capteur+Arduino+au+RAG+en+streaming;Je+mesure.+Je+teste.+Je+documente.;Dream+Big.+Build+Smart.+Keep+Evolving." alt="NetDevOps · Cloud · IA appliquée · Embarqué" />
 </p>
 
 <p align="center">
@@ -14,17 +14,33 @@
   <img src="https://komarev.com/ghpvc/?username=Abdosrad07&label=PROFILE+VIEWS&color=35DDF5&style=flat-square" alt="Profile views" />
 </p>
 
+<p align="center">
+  <a href="#profil"><img src="https://img.shields.io/badge/Profil-0B1B33?style=for-the-badge&logo=aboutdotme&logoColor=35DDF5" alt="Profil" /></a>
+  <a href="#stack--outils"><img src="https://img.shields.io/badge/Stack-0B1B33?style=for-the-badge&logo=stackshare&logoColor=35DDF5" alt="Stack" /></a>
+  <a href="#projets-phares"><img src="https://img.shields.io/badge/Projets-0B1B33?style=for-the-badge&logo=rocket&logoColor=35DDF5" alt="Projets" /></a>
+  <a href="#en-chiffres"><img src="https://img.shields.io/badge/Chiffres-0B1B33?style=for-the-badge&logo=googleanalytics&logoColor=35DDF5" alt="Chiffres" /></a>
+  <a href="#signal-github"><img src="https://img.shields.io/badge/Activit%C3%A9-0B1B33?style=for-the-badge&logo=github&logoColor=35DDF5" alt="Activité" /></a>
+  <a href="#contact"><img src="https://img.shields.io/badge/Contact-0B1B33?style=for-the-badge&logo=maildotru&logoColor=46E6A5" alt="Contact" /></a>
+</p>
+
+<div align="center">
+  <img src="assets/stack-marquee.svg" alt="Python, TypeScript, React, Django, FastAPI, Docker, Arduino, UART, FAISS, Gemini et plus" width="100%" />
+</div>
+
 ---
 
-## À propos
+## Profil
 
-> Étudiant ingénieur en **télécommunications et réseaux** à Sup'PTIC (Yaoundé), je construis à l'intersection des **réseaux, de l'infrastructure et du logiciel**.
+> **Dream Big. Build Smart. Keep Evolving.**
+> Étudiant ingénieur en télécommunications et réseaux, je construis à l'intersection des réseaux, de l'infrastructure et du logiciel.
 
-Mon terrain de jeu : transformer des opérations réseau en **systèmes automatisés, mesurables et documentés**. Concrètement, cela va de la trame UART émise par un capteur Arduino jusqu'à un assistant IA en **RAG** qui répond en streaming — en passant par des plateformes backend complètes, déployées avec Docker et couvertes par des tests.
+Je ne collectionne pas les tutoriels : je livre des systèmes. Chaque projet part d'un problème concret — un poste qui perd son VLAN, une trame UART illisible, une détection satellite ambiguë — et se termine par du code testé, des métriques et une documentation utilisable.
 
-J'apprends en livrant : chaque projet est une occasion de renforcer les fondamentaux d'ingénierie, du protocole jusqu'à l'interface.
+Trois principes que j'applique partout :
 
-## Profil éclair
+- **Automatiser l'ennui.** Si une tâche se répète, elle mérite un script.
+- **Prouver, pas promettre.** Tests, seuils, provenance des données — chaque résultat est vérifiable.
+- **Documenter ou disparaître.** Un système que personne ne peut expliquer est un système mort.
 
 | | |
 | :--- | :--- |
@@ -32,11 +48,23 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
 | **Focus** | NetDevOps · Cloud & infrastructure · IA appliquée · Systèmes embarqués |
 | **Langages** | Python · TypeScript · JavaScript · SQL |
 | **Hackathons** | NASA Space Apps 2025 & 2026 · AssemblyAI Voice Agent 2026 · Pi Network |
-| **Dépôts publics** | 22, dont 4 plateformes complètes documentées ci-dessous |
+| **Dépôts publics** | 22, dont 6 projets détaillés ci-dessous |
 
----
+## Le fil conducteur
 
-## Stacks & outils
+Un même chemin relie tous mes projets : faire circuler une donnée d'un capteur jusqu'à une interface utile, en la rendant **observable à chaque étape**. Le capteur émet, Python supervise, l'API expose, l'interface raconte — et Docker livre.
+
+<div align="center">
+  <img src="assets/architecture.svg" alt="Chaîne : Arduino capteur, supervision Python, API FastAPI, interface React, livraison Docker" width="100%" />
+</div>
+
+## En chiffres
+
+<div align="center">
+  <img src="assets/metrics.svg" alt="22 dépôts publics, 6 projets phares, 4 hackathons, 119 tests automatisés, 14 outils de diagnostic" width="100%" />
+</div>
+
+## Stack & outils
 
 <table>
   <tr>
@@ -120,6 +148,17 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
 - Une seule base de code pour **trois plateformes** : web, **PWA** installable et application **Android** native.
 - Historique synchronisé local/compte et **boucle d'amélioration continue** alimentée par le feedback utilisateur.
 
+```mermaid
+flowchart LR
+    Q[Question] --> R{Recherche}
+    R -->|vecteurs| F[(FAISS)]
+    R -->|local| L[(Base TF-IDF)]
+    F --> G[Gemini 1.5 Flash]
+    L --> G
+    G --> SSE[Streaming SSE]
+    SSE --> U[Web · PWA · Android]
+```
+
 <p>
   <img src="https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Django_4.2-092E20?style=flat-square&logo=django&logoColor=white" alt="Django" />
@@ -136,6 +175,26 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
 - **14 outils de diagnostic** branchés sur un simulateur réseau : IP, DHCP, VLAN, DNS, passerelle, ping, traceroute…
 - Base de connaissances réseau intégrée et **génération automatique de rapports d'incident** structurés.
 - Conçu pour le *AssemblyAI Voice Agent Hackathon 2026*.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Technicien
+    participant V as VoiceOps
+    participant D as Outils de diagnostic
+    participant S as Simulateur réseau
+    participant K as Base de connaissances
+    T->>V: « Le PC B204 n'a plus accès au réseau. »
+    V->>D: check_ip_configuration
+    D->>S: lecture de l'état du poste
+    S-->>D: IP 169.254.14.23 (APIPA)
+    V->>D: check_dhcp · check_vlan
+    D-->>V: DHCP en échec · VLAN 10 (attendu 20)
+    V->>K: procédure VLAN / DHCP
+    K-->>V: causes connues et correctifs
+    V-->>T: cause racine et actions correctives
+    V->>V: génère le rapport d'incident
+```
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
@@ -212,7 +271,7 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
 
 ---
 
-## Hackathons & défis
+## Hackathons et défis
 
 | Défi | Projet | Contribution clé |
 | :--- | :--- | :--- |
@@ -247,7 +306,20 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=Abdosrad07&bg_color=07111F&color=35DDF5&line=35DDF5&point=46E6A5&area=true&area_color=35DDF5&hide_border=true&custom_title=Activit%C3%A9%20de%20contribution" alt="Graphe d'activité" />
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abdosrad07/Abdosrad07/output/github-snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/Abdosrad07/Abdosrad07/output/github-snake.svg" alt="Serpent qui parcourt le graphe de contributions" width="100%" />
+  </picture>
+  <br />
+  <sub>Généré automatiquement toutes les 12 h par GitHub Actions.</sub>
+</p>
+
 ## En ce moment
+
+<p align="center">
+  <img src="assets/terminal.svg" alt="Terminal : whoami et netdevops --status" width="760" />
+</p>
 
 | Axe | Ce que j'approfondis |
 | :--- | :--- |
@@ -258,11 +330,13 @@ J'apprends en livrant : chaque projet est une occasion de renforcer les fondamen
 
 ---
 
-<p align="center">
-  <em>« Dream Big. Build Smart. Keep Evolving. »</em>
-</p>
+## Contact
 
 <p align="center">
   <a href="https://github.com/Abdosrad07"><img src="https://img.shields.io/badge/GitHub-Abdosrad07-0B1B33?style=for-the-badge&logo=github&logoColor=35DDF5" alt="GitHub" /></a>
   <a href="https://github.com/Abdosrad07?tab=repositories"><img src="https://img.shields.io/badge/Tous_les_d%C3%A9p%C3%B4ts-Explorer-0B1B33?style=for-the-badge&logo=gitbook&logoColor=46E6A5" alt="Tous les dépôts" /></a>
+</p>
+
+<p align="center">
+  <em>« Dream Big. Build Smart. Keep Evolving. »</em>
 </p>
