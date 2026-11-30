@@ -306,15 +306,6 @@ sequenceDiagram
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=Abdosrad07&bg_color=07111F&color=35DDF5&line=35DDF5&point=46E6A5&area=true&area_color=35DDF5&hide_border=true&custom_title=Activit%C3%A9%20de%20contribution" alt="Graphe d'activité" />
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abdosrad07/Abdosrad07/output/github-snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Abdosrad07/Abdosrad07/output/github-snake.svg" alt="Serpent qui parcourt le graphe de contributions" width="100%" />
-  </picture>
-  <br />
-  <sub>Généré automatiquement toutes les 12 h par GitHub Actions.</sub>
-</p>
-
 ## En ce moment
 
 <p align="center">
