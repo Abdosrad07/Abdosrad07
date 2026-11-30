@@ -77,6 +77,19 @@ One path links every project: carry a piece of data from a sensor to a useful in
   </picture>
 </div>
 
+## 3D topology
+
+The same chain, in volume: five extruded stages, a floating cloud, and packets travelling from sensor to delivery.
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/topology-light.svg" />
+    <img src="assets/generated/topology.svg" alt="Isometric 3D topology: sensing, supervision, API, interface, delivery and cloud" width="100%" />
+  </picture>
+  <br /><br />
+  <a href="https://abdosrad07.github.io/Abdosrad07/"><img src="https://img.shields.io/badge/Explore_in_3D-rotate_%C2%B7_zoom_%C2%B7_nodes-0B1B33?style=for-the-badge&logo=webgl&logoColor=46E6A5" alt="Explore the 3D topology: rotate, zoom, select nodes" /></a>
+</div>
+
 ## By the numbers
 
 <div align="center">

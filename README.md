@@ -77,6 +77,19 @@ Un même chemin relie tous mes projets : faire circuler une donnée d'un capteur
   </picture>
 </div>
 
+## Topologie 3D
+
+La même chaîne, en volume : cinq étages extrudés, un cloud flottant, et des paquets qui circulent de capteur en livraison.
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/topology-light.svg" />
+    <img src="assets/generated/topology.svg" alt="Topologie 3D isométrique : sensing, supervision, API, interface, delivery et cloud" width="100%" />
+  </picture>
+  <br /><br />
+  <a href="https://abdosrad07.github.io/Abdosrad07/"><img src="https://img.shields.io/badge/Explorer_en_3D-rotation_%C2%B7_zoom_%C2%B7_noeuds-0B1B33?style=for-the-badge&logo=webgl&logoColor=46E6A5" alt="Explorer la topologie en 3D : rotation, zoom, sélection des nœuds" /></a>
+</div>
+
 ## En chiffres
 
 <div align="center">
