@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="252" viewBox="0 0 1200 252" role="img" aria-labelledby="arTitle">
+  <title id="arTitle">Chaîne technique : Arduino, Python, FastAPI, React, Docker</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FBFF"/><stop offset="1" stop-color="#E6F1FA"/>
+    </linearGradient>
+    <linearGradient id="arLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0891B2" stop-opacity=".15"/>
+      <stop offset=".5" stop-color="#0891B2" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#0E9F6E" stop-opacity=".3"/>
+    </linearGradient>
+    <style>
+      .ar-flow { stroke-dasharray: 5 12; animation: arflow 3.2s linear infinite; }
+      @keyframes arflow { to { stroke-dashoffset: -68; } }
+      @media (prefers-reduced-motion: reduce) { .ar-flow { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1200" height="252" rx="22" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="250" rx="21" fill="none" stroke="#D2E2F0"/>
+  <text x="41" y="40" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="2">SIGNAL PATH — DE LA TRAME AU CLOUD</text>
+  <text x="1159" y="40" text-anchor="end" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">END TO END</text>
+  <path d="M231 136H1159" stroke="#D2E2F0" stroke-width="2"/>
+  <path class="ar-flow" d="M231 136H1159" stroke="url(#arLine)" stroke-width="2" stroke-linecap="round"/>
+  <g>
+    <circle r="3.2" fill="#0891B2">
+      <animateMotion dur="5.4s" repeatCount="indefinite" path="M231 136H1159"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#0E9F6E">
+      <animateMotion dur="5.4s" begin="1.8s" repeatCount="indefinite" path="M231 136H1159"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.4s" begin="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#B45309">
+      <animateMotion dur="5.4s" begin="3.6s" repeatCount="indefinite" path="M231 136H1159"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.4s" begin="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <rect x="41" y="92" width="190" height="88" rx="14" fill="#FFFFFF" stroke="#D2E2F0"/>
+    <rect x="41" y="92" width="190" height="88" rx="14" fill="none" stroke="#0891B2" stroke-opacity=".28"/>
+    <text x="61" y="118" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">01 · SENSING</text>
+    <circle cx="213" cy="114" r="3" fill="#0891B2">
+      <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="61" y="148" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">ARDUINO</text>
+    <text x="61" y="170" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">capteur · trames UART</text>
+  </g><path d="M249 131l7 5-7 5z" fill="#0891B2" opacity=".75"/>  <g>
+    <rect x="273" y="92" width="190" height="88" rx="14" fill="#FFFFFF" stroke="#D2E2F0"/>
+    <rect x="273" y="92" width="190" height="88" rx="14" fill="none" stroke="#0E9F6E" stroke-opacity=".28"/>
+    <text x="293" y="118" fill="#0E9F6E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">02 · SUPERVISION</text>
+    <circle cx="445" cy="114" r="3" fill="#0E9F6E">
+      <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="293" y="148" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">PYTHON</text>
+    <text x="293" y="170" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">parsing · seuils</text>
+  </g><path d="M481 131l7 5-7 5z" fill="#0891B2" opacity=".75"/>  <g>
+    <rect x="505" y="92" width="190" height="88" rx="14" fill="#FFFFFF" stroke="#D2E2F0"/>
+    <rect x="505" y="92" width="190" height="88" rx="14" fill="none" stroke="#2563EB" stroke-opacity=".28"/>
+    <text x="525" y="118" fill="#2563EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">03 · API</text>
+    <circle cx="677" cy="114" r="3" fill="#2563EB">
+      <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="1.2000000000000002s" repeatCount="indefinite"/>
+    </circle>
+    <text x="525" y="148" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">FASTAPI</text>
+    <text x="525" y="170" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">diagnostic · SSE</text>
+  </g><path d="M713 131l7 5-7 5z" fill="#0891B2" opacity=".75"/>  <g>
+    <rect x="737" y="92" width="190" height="88" rx="14" fill="#FFFFFF" stroke="#D2E2F0"/>
+    <rect x="737" y="92" width="190" height="88" rx="14" fill="none" stroke="#B45309" stroke-opacity=".28"/>
+    <text x="757" y="118" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">04 · INTERFACE</text>
+    <circle cx="909" cy="114" r="3" fill="#B45309">
+      <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="757" y="148" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">REACT</text>
+    <text x="757" y="170" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">temps réel · mobile</text>
+  </g><path d="M945 131l7 5-7 5z" fill="#0891B2" opacity=".75"/>  <g>
+    <rect x="969" y="92" width="190" height="88" rx="14" fill="#FFFFFF" stroke="#D2E2F0"/>
+    <rect x="969" y="92" width="190" height="88" rx="14" fill="none" stroke="#0891B2" stroke-opacity=".28"/>
+    <text x="989" y="118" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">05 · DELIVERY</text>
+    <circle cx="1141" cy="114" r="3" fill="#0891B2">
+      <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="2.0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="989" y="148" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">DOCKER</text>
+    <text x="989" y="170" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">CI · déploiement</text>
+  </g>
+  <text x="41" y="214" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing="1.2">// mesuré, testé, documenté</text>
+  <text x="1159" y="214" text-anchor="end" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing="1.2">// observable by design</text>
+</svg>

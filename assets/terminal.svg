@@ -1,22 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="348" viewBox="0 0 920 348" role="img" aria-labelledby="tmTitle">
-  <title id="tmTitle">Terminal animé : whoami et netdevops --status, topologie, trames UART et RAG opérationnels</title>
+  <title id="tmTitle">Terminal animé : whoami et netdevops --status</title>
   <defs>
-    <linearGradient id="tmBg" x1="0" y1="0" x2="920" y2="348" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#07111F"/>
-      <stop offset="1" stop-color="#0B1B33"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="920" y2="348" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060F1C"/><stop offset="1" stop-color="#0B1B33"/>
     </linearGradient>
-    <clipPath id="tmClip"><rect x="1" y="1" width="918" height="346" rx="17"/></clipPath>
+    <clipPath id="clip"><rect x="1" y="1" width="918" height="346" rx="17"/></clipPath>
   </defs>
-  <rect width="920" height="348" rx="18" fill="url(#tmBg)"/>
+  <rect width="920" height="348" rx="18" fill="url(#bg)"/>
   <rect x="1" y="1" width="918" height="346" rx="17" fill="none" stroke="#1C3550"/>
-  <g clip-path="url(#tmClip)">
+  <g clip-path="url(#clip)">
     <rect width="920" height="52" fill="#0A1729"/>
     <path d="M0 52H920" stroke="#1C3550"/>
     <circle cx="30" cy="26" r="5" fill="#FF5F57"/>
     <circle cx="50" cy="26" r="5" fill="#FEBC2E"/>
     <circle cx="70" cy="26" r="5" fill="#28C840"/>
     <text x="460" y="30" text-anchor="middle" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing="1.2">abdosrad07@netlab — zsh</text>
-    <text x="545" y="292" fill="#35DDF5" fill-opacity=".045" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="96" font-weight="800" letter-spacing="4">NETLAB</text>
+    <text x="545" y="292" fill="#35DDF5" fill-opacity=".05" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="96" font-weight="800" letter-spacing="4">NETLAB</text>
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="0.5s" fill="freeze"/><text x="38" y="96" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13.5">$</text><text x="56" y="96" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13.5">whoami</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="1.05s" fill="freeze"/><text x="56" y="123" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11.5">étudiant ingénieur — télécoms &amp; réseaux · Sup'PTIC, Yaoundé</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="1.6s" fill="freeze"/><text x="38" y="150" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13.5">$</text><text x="56" y="150" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13.5">netdevops --status</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="2.1500000000000004s" fill="freeze"/><text x="56" y="177" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".4">[ OK ]</text><text x="118" y="177" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".3">topologie cartographiée</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="2.7s" fill="freeze"/><text x="56" y="204" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".4">[ OK ]</text><text x="118" y="204" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".3">trames UART parsées</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="3.25s" fill="freeze"/><text x="56" y="231" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".4">[ OK ]</text><text x="118" y="231" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".3">RAG hybride · streaming SSE</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="3.8s" fill="freeze"/><text x="56" y="258" fill="#F5B83D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".4">[ .. ]</text><text x="118" y="258" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13" letter-spacing=".3">cloud &amp; sécurité — itération en cours</text></g><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin="4.35s" fill="freeze"/><text x="38" y="285" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="13.5">$</text></g>
     <rect x="38" y="272" width="8" height="16" fill="#35DDF5">
       <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>

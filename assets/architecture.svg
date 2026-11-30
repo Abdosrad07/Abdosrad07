@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="252" viewBox="0 0 1200 252" role="img" aria-labelledby="arTitle">
-  <title id="arTitle">Schéma animé : Arduino capteur, supervision Python, API FastAPI, interface React, livraison Docker</title>
+  <title id="arTitle">Chaîne technique : Arduino, Python, FastAPI, React, Docker</title>
   <defs>
-    <linearGradient id="arBg" x1="0" y1="0" x2="1200" y2="252" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#07111F"/>
-      <stop offset="1" stop-color="#0B1B33"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060F1C"/><stop offset="1" stop-color="#0B1B33"/>
     </linearGradient>
     <linearGradient id="arLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#35DDF5" stop-opacity=".15"/>
@@ -16,14 +15,14 @@
       @media (prefers-reduced-motion: reduce) { .ar-flow { animation: none; } }
     </style>
   </defs>
-  <rect width="1200" height="252" rx="22" fill="url(#arBg)"/>
+  <rect width="1200" height="252" rx="22" fill="url(#bg)"/>
   <rect x="1" y="1" width="1198" height="250" rx="21" fill="none" stroke="#1C3550"/>
   <text x="41" y="40" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="2">SIGNAL PATH — DE LA TRAME AU CLOUD</text>
   <text x="1159" y="40" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">END TO END</text>
   <path d="M231 136H1159" stroke="#1C3550" stroke-width="2"/>
   <path class="ar-flow" d="M231 136H1159" stroke="url(#arLine)" stroke-width="2" stroke-linecap="round"/>
-  <g fill="#35DDF5">
-    <circle r="3.2">
+  <g>
+    <circle r="3.2" fill="#35DDF5">
       <animateMotion dur="5.4s" repeatCount="indefinite" path="M231 136H1159"/>
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.4s" repeatCount="indefinite"/>
     </circle>
@@ -37,46 +36,46 @@
     </circle>
   </g>
   <g>
-    <rect x="41" y="92" width="190" height="88" rx="14" fill="#0B1B33" stroke="#1C3550"/>
-    <rect x="41" y="92" width="190" height="88" rx="14" fill="none" stroke="#35DDF5" stroke-opacity=".22"/>
+    <rect x="41" y="92" width="190" height="88" rx="14" fill="#07111F" stroke="#1C3550"/>
+    <rect x="41" y="92" width="190" height="88" rx="14" fill="none" stroke="#35DDF5" stroke-opacity=".28"/>
     <text x="61" y="118" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">01 · SENSING</text>
-    <circle cx="213" cy="114" r="3" fill="#35DDF5" opacity=".9">
+    <circle cx="213" cy="114" r="3" fill="#35DDF5">
       <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
     </circle>
     <text x="61" y="148" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">ARDUINO</text>
     <text x="61" y="170" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">capteur · trames UART</text>
   </g><path d="M249 131l7 5-7 5z" fill="#35DDF5" opacity=".75"/>  <g>
-    <rect x="273" y="92" width="190" height="88" rx="14" fill="#0B1B33" stroke="#1C3550"/>
-    <rect x="273" y="92" width="190" height="88" rx="14" fill="none" stroke="#46E6A5" stroke-opacity=".22"/>
+    <rect x="273" y="92" width="190" height="88" rx="14" fill="#07111F" stroke="#1C3550"/>
+    <rect x="273" y="92" width="190" height="88" rx="14" fill="none" stroke="#46E6A5" stroke-opacity=".28"/>
     <text x="293" y="118" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">02 · SUPERVISION</text>
-    <circle cx="445" cy="114" r="3" fill="#46E6A5" opacity=".9">
+    <circle cx="445" cy="114" r="3" fill="#46E6A5">
       <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
     <text x="293" y="148" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">PYTHON</text>
     <text x="293" y="170" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">parsing · seuils</text>
   </g><path d="M481 131l7 5-7 5z" fill="#35DDF5" opacity=".75"/>  <g>
-    <rect x="505" y="92" width="190" height="88" rx="14" fill="#0B1B33" stroke="#1C3550"/>
-    <rect x="505" y="92" width="190" height="88" rx="14" fill="none" stroke="#3978FF" stroke-opacity=".22"/>
+    <rect x="505" y="92" width="190" height="88" rx="14" fill="#07111F" stroke="#1C3550"/>
+    <rect x="505" y="92" width="190" height="88" rx="14" fill="none" stroke="#3978FF" stroke-opacity=".28"/>
     <text x="525" y="118" fill="#3978FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">03 · API</text>
-    <circle cx="677" cy="114" r="3" fill="#3978FF" opacity=".9">
+    <circle cx="677" cy="114" r="3" fill="#3978FF">
       <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="1.2000000000000002s" repeatCount="indefinite"/>
     </circle>
     <text x="525" y="148" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">FASTAPI</text>
     <text x="525" y="170" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">diagnostic · SSE</text>
   </g><path d="M713 131l7 5-7 5z" fill="#35DDF5" opacity=".75"/>  <g>
-    <rect x="737" y="92" width="190" height="88" rx="14" fill="#0B1B33" stroke="#1C3550"/>
-    <rect x="737" y="92" width="190" height="88" rx="14" fill="none" stroke="#F5B83D" stroke-opacity=".22"/>
+    <rect x="737" y="92" width="190" height="88" rx="14" fill="#07111F" stroke="#1C3550"/>
+    <rect x="737" y="92" width="190" height="88" rx="14" fill="none" stroke="#F5B83D" stroke-opacity=".28"/>
     <text x="757" y="118" fill="#F5B83D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">04 · INTERFACE</text>
-    <circle cx="909" cy="114" r="3" fill="#F5B83D" opacity=".9">
+    <circle cx="909" cy="114" r="3" fill="#F5B83D">
       <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="1.6s" repeatCount="indefinite"/>
     </circle>
     <text x="757" y="148" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">REACT</text>
     <text x="757" y="170" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10.5" letter-spacing=".6">temps réel · mobile</text>
   </g><path d="M945 131l7 5-7 5z" fill="#35DDF5" opacity=".75"/>  <g>
-    <rect x="969" y="92" width="190" height="88" rx="14" fill="#0B1B33" stroke="#1C3550"/>
-    <rect x="969" y="92" width="190" height="88" rx="14" fill="none" stroke="#35DDF5" stroke-opacity=".22"/>
+    <rect x="969" y="92" width="190" height="88" rx="14" fill="#07111F" stroke="#1C3550"/>
+    <rect x="969" y="92" width="190" height="88" rx="14" fill="none" stroke="#35DDF5" stroke-opacity=".28"/>
     <text x="989" y="118" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">05 · DELIVERY</text>
-    <circle cx="1141" cy="114" r="3" fill="#35DDF5" opacity=".9">
+    <circle cx="1141" cy="114" r="3" fill="#35DDF5">
       <animate attributeName="opacity" values=".9;.25;.9" dur="2.8s" begin="2.0s" repeatCount="indefinite"/>
     </circle>
     <text x="989" y="148" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="15" font-weight="700" letter-spacing=".8">DOCKER</text>
