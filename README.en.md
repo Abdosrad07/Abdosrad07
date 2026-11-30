@@ -383,7 +383,10 @@ Three engineering decisions, told without gloss.
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Abdosrad07&bg_color=07111F&color=35DDF5&line=35DDF5&point=46E6A5&area=true&area_color=35DDF5&hide_border=true&custom_title=Contribution%20activity" alt="Activity graph" />
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg" />
+    <img src="assets/generated/activity.svg" alt="Activity map: day-by-day contributions over 12 months" width="90%" />
+  </picture>
 </p>
 
 <p align="center">

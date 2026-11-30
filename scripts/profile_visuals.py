@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """Render self-hosted profile visuals (stats, languages, changelog) as SVG."""
 import math
+from datetime import date
 
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace"
+MONTH_LABELS = ["JANV.", "FÉVR.", "MARS", "AVR.", "MAI", "JUIN",
+                "JUIL.", "AOÛT", "SEPT.", "OCT.", "NOV.", "DÉC."]
 
 PALETTES = {
     "dark": dict(
@@ -118,6 +121,77 @@ def render_languages(langs, theme="dark"):
 ''' + "\n".join(legend)
     )
     return _shell(920, 320, p, "Répartition des langages du code public", body)
+
+
+def render_activity(days, total, theme="dark"):
+    p = PALETTES[theme]
+    lead = date.fromisoformat(days[0]["date"]).weekday()
+    flat = [None] * lead + days
+    weeks = [flat[i:i + 7] for i in range(0, len(flat), 7)][:53]
+
+    x0, y0, pitch, size = 70, 62, 17, 13
+
+    def fill_for(count):
+        if not count:
+            return p["bar"], ".9"
+        if count <= 2:
+            return p["cyan"], ".25"
+        if count <= 5:
+            return p["cyan"], ".48"
+        if count <= 9:
+            return p["cyan"], ".72"
+        return p["green"], "1"
+
+    cells, months, prev_month = [], [], None
+    for wi, week in enumerate(weeks):
+        first = next((d for d in week if d), None)
+        if first:
+            month = first["date"][:7]
+            if prev_month and month != prev_month and wi - months[-1][1] >= 2:
+                months.append((MONTH_LABELS[int(month[5:7]) - 1], wi))
+            elif prev_month is None:
+                months.append((MONTH_LABELS[int(month[5:7]) - 1], wi))
+            prev_month = month
+        for di, day in enumerate(week):
+            if not day:
+                continue
+            color, op = fill_for(day["contributionCount"])
+            cells.append(
+                f'  <rect x="{x0 + wi * pitch}" y="{y0 + di * pitch}" width="{size}" height="{size}" rx="3" '
+                f'fill="{color}" fill-opacity="{op}" stroke="{p["stroke"]}" stroke-opacity=".35" stroke-width=".6"/>'
+            )
+
+    month_labels = "".join(
+        f'  <text x="{x0 + wi * pitch}" y="50" fill="{p["dim"]}" font-family="{MONO}" font-size="8.5" '
+        f'letter-spacing="1">{name}</text>' for name, wi in months if wi <= 49
+    )
+    weekdays = "".join(
+        f'  <text x="60" y="{y0 + di * pitch + 10}" text-anchor="end" fill="{p["dim"]}" font-family="{MONO}" '
+        f'font-size="8" letter-spacing=".6">{label}</text>'
+        for di, label in ((0, "LUN"), (2, "MER"), (4, "VEN"))
+    )
+
+    legend_y = 196
+    legend = []
+    for i, op in enumerate([".18", ".38", ".62", ".86", "1"]):
+        color = p["green"] if i == 4 else p["cyan"]
+        legend.append(
+            f'  <rect x="{770 + i * 16}" y="{legend_y}" width="11" height="11" rx="2.5" fill="{color}" '
+            f'fill-opacity="{op}" stroke="{p["stroke"]}" stroke-opacity=".35" stroke-width=".6"/>'
+        )
+    body = (
+        f'  <text x="34" y="34" fill="{p["dim"]}" font-family="{MONO}" font-size="9" '
+        f'letter-spacing="1.8">CARTE DE CONTRIBUTIONS // 12 DERNIERS MOIS</text>\n'
+        f'  <text x="966" y="34" text-anchor="end" fill="{p["dim"]}" font-family="{MONO}" font-size="9" '
+        f'letter-spacing="1.4">{esc(total)} CONTRIBUTIONS</text>\n'
+        + month_labels + "\n" + weekdays + "\n" + "\n".join(cells) + "\n"
+        f'  <text x="742" y="{legend_y + 9}" text-anchor="end" fill="{p["dim"]}" font-family="{MONO}" '
+        f'font-size="8" letter-spacing="1.2">MOINS</text>\n'
+        + "\n".join(legend) + "\n"
+        f'  <text x="866" y="{legend_y + 9}" fill="{p["dim"]}" font-family="{MONO}" font-size="8" '
+        f'letter-spacing="1.2">PLUS</text>'
+    )
+    return _shell(1000, 240, p, "Carte de contributions sur 12 mois", body)
 
 
 def render_streak(s, theme="dark"):

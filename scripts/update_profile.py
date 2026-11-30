@@ -5,7 +5,8 @@ import os
 import urllib.request
 from datetime import datetime, timezone
 
-from profile_visuals import render_changelog, render_languages, render_stats, render_streak
+from profile_visuals import (render_activity, render_changelog, render_languages,
+                             render_stats, render_streak)
 
 LOGIN = "Abdosrad07"
 API = "https://api.github.com"
@@ -134,6 +135,7 @@ def main():
         streak = streak_data(days)
         streak["total"] = calendar["totalContributions"]
     except Exception as exc:
+        days = None
         print("streak: graphql unavailable, keeping previous card —", exc)
 
     os.makedirs(OUT, exist_ok=True)
@@ -146,6 +148,7 @@ def main():
         }
         if streak:
             files[f"streak{suffix}.svg"] = render_streak(streak, theme)
+            files[f"activity{suffix}.svg"] = render_activity(days, streak["total"], theme)
         for name, content in files.items():
             with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
                 f.write(content)
