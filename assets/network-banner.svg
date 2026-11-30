@@ -1,47 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Abdosrad07 — Network and Cloud Engineering</title>
-  <desc id="desc">A dark navy network-inspired banner with cyan topology lines and the motto Dream Big. Build Smart. Keep Evolving.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">Abdosrad07 — Network, Cloud and NetDevOps engineering</title>
+  <desc id="bannerDesc">Animated banner: a cyan network topology on a dark navy background, with the name Abdosrad07 and the motto Dream Big. Build Smart. Keep Evolving.</desc>
+
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#07111F"/>
-      <stop offset="1" stop-color="#0A1830"/>
+      <stop stop-color="#060F1C"/>
+      <stop offset="1" stop-color="#0B1B33"/>
     </linearGradient>
-    <linearGradient id="line" x1="730" y1="50" x2="1160" y2="300" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#24D9F5" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#3978FF" stop-opacity=".32"/>
+    <linearGradient id="line" x1="760" y1="60" x2="1160" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24D9F5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#3978FF" stop-opacity=".35"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -370 0 1000 125)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#087EAA" stop-opacity=".2"/>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 250 -400 0 990 140)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087EAA" stop-opacity=".22"/>
       <stop offset="1" stop-color="#07111F" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#7FE9FF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#7FE9FF" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#7FE9FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" stroke="#1C3550" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="gridFade" x1="600" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".8"/>
+    </linearGradient>
+    <mask id="gridMask">
+      <rect width="1200" height="340" fill="url(#gridFade)"/>
+    </mask>
   </defs>
+
+  <style>
+    .flow { stroke-dasharray: 5 12; animation: flow 2.8s linear infinite; }
+    .flow-alt { stroke-dasharray: 2 16; animation: flow 4.6s linear infinite reverse; }
+    @keyframes flow { to { stroke-dashoffset: -68; } }
+    .sheen { animation: sheen 9s ease-in-out infinite; }
+    @keyframes sheen { 0%, 100% { transform: translateX(-180px); } 50% { transform: translateX(220px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .flow-alt, .sheen { animation: none; }
+    }
+  </style>
+
   <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
   <rect width="1200" height="340" rx="24" fill="url(#glow)"/>
+  <rect width="1200" height="340" rx="24" fill="url(#grid)" mask="url(#gridMask)"/>
+
+  <g class="sheen" opacity=".55">
+    <rect x="-280" y="-120" width="200" height="600" fill="url(#sheenGrad)" transform="rotate(16 -280 0)"/>
+  </g>
+
   <path d="M0 278H1200" stroke="#18304B" stroke-width="1"/>
   <path d="M0 300H1200" stroke="#10243A" stroke-width="1"/>
-  <g opacity=".22" stroke="#2B4965" stroke-width="1">
-    <path d="M730 0V340M790 0V340M850 0V340M910 0V340M970 0V340M1030 0V340M1090 0V340M1150 0V340"/>
-    <path d="M700 40H1200M700 100H1200M700 160H1200M700 220H1200M700 280H1200"/>
+  <path d="M696 40V300" stroke="#18304B" stroke-width="1"/>
+
+  <g stroke="#24425F" stroke-width="2" fill="none" opacity=".85">
+    <path d="M820 178C860 150 880 118 926 102"/>
+    <path d="M926 102C970 110 1000 128 1040 148"/>
+    <path d="M1040 148C1075 128 1105 100 1138 72"/>
+    <path d="M926 102C930 150 938 200 946 236"/>
+    <path d="M946 236C990 242 1042 248 1084 252"/>
+    <path d="M1040 148C1052 190 1066 228 1084 252"/>
+    <path d="M1084 252C1108 240 1126 220 1140 196"/>
+    <path d="M1040 148C1076 160 1112 176 1140 196"/>
+    <path d="M820 178C862 205 900 225 946 236"/>
   </g>
-  <g stroke="url(#line)" stroke-width="2" opacity=".88">
-    <path d="M830 170 935 105 1040 150 1135 78"/>
-    <path d="M935 105 955 225 1080 250 1135 188 1040 150"/>
-    <path d="M830 170 790 245 955 225"/>
-    <path d="M1040 150 1080 250"/>
-    <path d="M1135 78V188" stroke-dasharray="5 7"/>
+
+  <g stroke="url(#line)" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path class="flow" d="M820 178C860 150 880 118 926 102"/>
+    <path class="flow-alt" d="M926 102C970 110 1000 128 1040 148"/>
+    <path class="flow" d="M1040 148C1075 128 1105 100 1138 72"/>
+    <path class="flow-alt" d="M926 102C930 150 938 200 946 236"/>
+    <path class="flow" d="M946 236C990 242 1042 248 1084 252"/>
+    <path class="flow-alt" d="M1040 148C1052 190 1066 228 1084 252"/>
+    <path class="flow" d="M1084 252C1108 240 1126 220 1140 196"/>
+    <path class="flow-alt" d="M1040 148C1076 160 1112 176 1140 196"/>
+    <path class="flow" d="M820 178C862 205 900 225 946 236"/>
   </g>
+
   <g fill="#07111F" stroke="#31DDF5" stroke-width="2">
-    <circle cx="830" cy="170" r="7"/><circle cx="935" cy="105" r="7"/>
-    <circle cx="1040" cy="150" r="7"/><circle cx="1135" cy="78" r="7"/>
-    <circle cx="955" cy="225" r="7"/><circle cx="1080" cy="250" r="7"/>
-    <circle cx="1135" cy="188" r="7"/><circle cx="790" cy="245" r="7"/>
+    <circle cx="820" cy="178" r="6.5"/>
+    <circle cx="926" cy="102" r="6.5"/>
+    <circle cx="1040" cy="148" r="8"/>
+    <circle cx="1138" cy="72" r="6.5"/>
+    <circle cx="946" cy="236" r="6.5"/>
+    <circle cx="1084" cy="252" r="6.5"/>
+    <circle cx="1140" cy="196" r="6.5"/>
   </g>
-  <circle cx="1040" cy="150" r="18" stroke="#31DDF5" stroke-opacity=".18"/>
-  <path d="M62 64H112" stroke="#36DDF5" stroke-width="3" stroke-linecap="round"/>
-  <text x="62" y="137" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700" letter-spacing="1">ABDOSRAD07</text>
-  <text x="62" y="184" fill="#40DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="600" letter-spacing="2">NETWORK  /  CLOUD  /  NETDEVOPS</text>
-  <text x="62" y="231" fill="#B5C6D9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">Telecommunications &amp; Networking Engineering Student</text>
-  <text x="62" y="313" fill="#89A2BC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.1">DREAM BIG. BUILD SMART. KEEP EVOLVING.</text>
-  <rect x="1132" y="295" width="8" height="8" rx="2" fill="#46E6A5"/>
-  <text x="1151" y="304" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">BUILD • AUTOMATE • LEARN</text>
+
+  <g fill="none" stroke="#35DDF5">
+    <circle cx="1040" cy="148" r="10" stroke-opacity=".4">
+      <animate attributeName="r" values="10;26;10" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values=".4;0;.4" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="926" cy="102" r="8" stroke-opacity=".35">
+      <animate attributeName="r" values="8;20;8" dur="4.1s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values=".35;0;.35" dur="4.1s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1084" cy="252" r="8" stroke-opacity=".35">
+      <animate attributeName="r" values="8;20;8" dur="3.7s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values=".35;0;.35" dur="3.7s" begin="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g fill="#6E8AA6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.6">
+    <text x="820" y="202" text-anchor="middle">EDGE</text>
+    <text x="926" y="86" text-anchor="middle">CORE</text>
+    <text x="1040" y="132" text-anchor="middle">CLOUD</text>
+    <text x="952" y="262" text-anchor="middle">DATA</text>
+  </g>
+
+  <path d="M62 62H116" stroke="#35DDF5" stroke-width="3" stroke-linecap="round"/>
+  <rect x="124" y="58" width="8" height="8" rx="2" fill="#46E6A5"/>
+  <text x="62" y="142" fill="#F1F7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="46" font-weight="800" letter-spacing="1.5">ABDOSRAD07</text>
+  <text x="62" y="188" fill="#40DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600" letter-spacing="3">NETWORK  ·  CLOUD  ·  NETDEVOPS</text>
+  <text x="62" y="228" fill="#B5C6D9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5">Ingénierie télécoms &amp; réseaux — Sup'PTIC, Yaoundé</text>
+  <text x="62" y="312" fill="#89A2BC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.2">DREAM BIG. BUILD SMART. KEEP EVOLVING.</text>
+
+  <circle cx="962" cy="308" r="3.5" fill="#46E6A5">
+    <animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="976" y="312" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">BUILD · AUTOMATE · LEARN</text>
 </svg>
