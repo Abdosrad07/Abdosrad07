@@ -6,7 +6,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from profile_visuals import (render_activity, render_changelog, render_languages,
-                             render_stats, render_streak)
+                             render_stats, render_streak, render_topology)
 
 LOGIN = "Abdosrad07"
 API = "https://api.github.com"
@@ -145,6 +145,7 @@ def main():
             f"stats{suffix}.svg": render_stats(stats, theme),
             f"languages{suffix}.svg": render_languages(percentages, theme),
             f"changelog{suffix}.svg": render_changelog(items, theme),
+            f"topology{suffix}.svg": render_topology(theme),
         }
         if streak:
             files[f"streak{suffix}.svg"] = render_streak(streak, theme)

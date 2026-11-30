@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="t">
+  <title id="t">Topologie du système en isométrie 3D</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060F1C"/>
+      <stop offset="1" stop-color="#0B1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="22" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="558" rx="21" fill="none" stroke="#1C3550"/>
+  <defs>
+    <radialGradient id="tglow" cx="0" cy="0" r="1" gradientTransform="translate(600 398) scale(400 96)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35DDF5" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#35DDF5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="600" cy="398" rx="400" ry="96" fill="url(#tglow)"/>
+  <text x="34" y="34" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.8">TOPOLOGIE // VUE ISOMÉTRIQUE</text>
+  <text x="1166" y="34" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4">05 ÉTAGES · 01 CLOUD</text>
+  <circle cx="180" cy="470" r="1.6" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="300" cy="505" r="2.1" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="6.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="880" cy="460" r="2.6" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="5.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1010" cy="500" r="1.6" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="7.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="700" cy="520" r="2.1" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="6.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="420" cy="440" r="2.6" fill="#35DDF5" opacity=".2">
+    <animate attributeName="opacity" values=".08;.45;.08" dur="7.8s" repeatCount="indefinite"/>
+  </circle>
+  <polygon points="290.8,346.5 644.2,550.5 644.2,562.4 290.8,358.4" fill="#050D18" stroke="#060F1C" stroke-opacity=".4" stroke-width=".8"/>
+  <polygon points="909.2,397.5 644.2,550.5 644.2,562.4 909.2,409.4" fill="#071323" stroke="#060F1C" stroke-opacity=".4" stroke-width=".8"/>
+  <polygon points="555.8,193.5 909.2,397.5 644.2,550.5 290.8,346.5" fill="#0A1830" stroke="#1C3550" stroke-opacity=".7" stroke-width="1"/>
+  <path d="M555.8 192.8L290.8 345.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M585.3 209.8L320.3 362.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M614.7 226.8L349.7 379.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M644.2 243.8L379.2 396.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M673.6 260.8L408.6 413.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M703.1 277.8L438.1 430.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M732.5 294.8L467.5 447.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M761.9 311.8L496.9 464.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M791.4 328.8L526.4 481.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M820.8 345.8L555.8 498.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M850.3 362.8L585.3 515.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M879.7 379.8L614.7 532.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M909.2 396.8L644.2 549.8" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M541.1 201.3L894.4 405.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M511.7 218.3L865.0 422.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M482.2 235.3L835.6 439.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M452.8 252.3L806.1 456.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M423.3 269.3L776.7 473.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M393.9 286.3L747.2 490.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M364.4 303.3L717.8 507.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M335.0 320.3L688.3 524.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M305.6 337.3L658.9 541.3" stroke="#35DDF5" stroke-opacity=".13" stroke-width=".6"/>
+  <path d="M591.2 246.2L582.3 317.9" fill="none" stroke="#35DDF5" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M591.2 246.2L717.8 367.6" fill="none" stroke="#46E6A5" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="4 7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.9s" repeatCount="indefinite"/>
+  </path>
+  <polygon points="414.5,268.3 446.9,287.0 446.9,322.7 414.5,304.0" fill="#2496a7" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="479.3,268.3 446.9,287.0 446.9,322.7 479.3,304.0" fill="#2dbace" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="446.9,249.6 479.3,268.3 446.9,287.0 414.5,268.3" fill="#72e7f8" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="482.2,293.1 514.6,311.8 514.6,361.8 482.2,343.1" fill="#309c70" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="547.0,293.1 514.6,311.8 514.6,361.8 547.0,343.1" fill="#3bc18b" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="514.6,274.4 547.0,293.1 514.6,311.8 482.2,293.1" fill="#7eeec0" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="549.9,317.9 582.3,336.6 582.3,400.9 549.9,382.2" fill="#2752ad" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="614.7,317.9 582.3,336.6 582.3,400.9 614.7,382.2" fill="#3065d6" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="582.3,299.2 614.7,317.9 582.3,336.6 549.9,317.9" fill="#74a0ff" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="617.7,342.8 650.1,361.5 650.1,440.0 617.7,421.3" fill="#a77d29" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="682.4,342.8 650.1,361.5 650.1,440.0 682.4,421.3" fill="#ce9b33" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="650.1,324.1 682.4,342.8 650.1,361.5 617.7,342.8" fill="#f8cd77" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="685.4,367.6 717.8,386.3 717.8,479.1 685.4,460.4" fill="#2496a7" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="750.2,367.6 717.8,386.3 717.8,479.1 750.2,460.4" fill="#2dbace" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <polygon points="717.8,348.9 750.2,367.6 717.8,386.3 685.4,367.6" fill="#72e7f8" stroke="#060F1C" stroke-opacity=".35" stroke-width=".8" fill-opacity="1.0"/>
+  <path d="M446.9 268.3L514.6 293.1L582.3 317.9L650.1 342.8L717.8 367.6" fill="none" stroke="#35DDF5" stroke-opacity=".45" stroke-width="1.4"/>
+  <path d="M446.9 268.3L514.6 293.1L582.3 317.9L650.1 342.8L717.8 367.6" fill="none" stroke="#35DDF5" stroke-width="1.5" stroke-dasharray="7 9">
+    <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.8s" repeatCount="indefinite"/>
+  </path>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  <polygon points="564.7,174.8 711.9,259.8 617.7,314.2 470.4,229.2" fill="#35DDF5" fill-opacity=".06" stroke="#35DDF5" stroke-opacity=".45" stroke-width=".8"/>
+  <polygon points="569.1,175.0 692.8,246.4 613.3,292.3 489.6,220.9" fill="#35DDF5" fill-opacity=".10" stroke="#35DDF5" stroke-opacity=".45" stroke-width=".8"/>
+  <polygon points="573.5,175.8 673.6,233.6 608.8,271.0 508.7,213.2" fill="#35DDF5" fill-opacity=".18" stroke="#35DDF5" stroke-opacity=".45" stroke-width=".8"/>
+  <polygon points="579.4,179.9 650.1,220.7 602.9,247.9 532.3,207.1" fill="#35DDF5" fill-opacity=".30" stroke="#35DDF5" stroke-opacity=".45" stroke-width=".8"/>
+  </g>
+  <text x="748" y="208" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="8.5" letter-spacing="2">CLOUD · IA</text>
+  <text x="424.8" y="332.8" text-anchor="middle" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing=".6">01</text>
+  <text x="424.8" y="345.8" text-anchor="middle" fill="#B5C6D9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="7.6" letter-spacing=".7">SENSING</text>
+  <text x="492.5" y="371.9" text-anchor="middle" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing=".6">02</text>
+  <text x="492.5" y="384.9" text-anchor="middle" fill="#B5C6D9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="7.6" letter-spacing=".7">SUPERVISION</text>
+  <text x="560.2" y="410.9" text-anchor="middle" fill="#3978FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing=".6">03</text>
+  <text x="560.2" y="423.9" text-anchor="middle" fill="#B5C6D9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="7.6" letter-spacing=".7">API</text>
+  <text x="628.0" y="450.1" text-anchor="middle" fill="#F5B83D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing=".6">04</text>
+  <text x="628.0" y="463.1" text-anchor="middle" fill="#B5C6D9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="7.6" letter-spacing=".7">INTERFACE</text>
+  <text x="695.7" y="489.1" text-anchor="middle" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing=".6">05</text>
+  <text x="695.7" y="502.1" text-anchor="middle" fill="#B5C6D9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="7.6" letter-spacing=".7">DELIVERY</text>
+  <g opacity=".95">
+    <animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M446.9 268.3L514.6 293.1L582.3 317.9L650.1 342.8L717.8 367.6"/>
+    <circle r="7" fill="#46E6A5" fill-opacity=".16"/>
+    <circle r="3" fill="#46E6A5"/>
+  </g>
+  <g opacity=".95">
+    <animateMotion dur="6s" begin="2.0s" repeatCount="indefinite" path="M446.9 268.3L514.6 293.1L582.3 317.9L650.1 342.8L717.8 367.6"/>
+    <circle r="7" fill="#46E6A5" fill-opacity=".16"/>
+    <circle r="3" fill="#46E6A5"/>
+  </g>
+  <g opacity=".95">
+    <animateMotion dur="6s" begin="4.0s" repeatCount="indefinite" path="M446.9 268.3L514.6 293.1L582.3 317.9L650.1 342.8L717.8 367.6"/>
+    <circle r="7" fill="#46E6A5" fill-opacity=".16"/>
+    <circle r="3" fill="#46E6A5"/>
+  </g>
+</svg>

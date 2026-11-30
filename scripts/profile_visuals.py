@@ -253,3 +253,160 @@ def render_changelog(items, theme="dark"):
         + "\n".join(rows)
     )
     return _shell(1200, 286, p, "Derniers dépôts mis à jour", body)
+
+
+def _mix(hexc, target, t):
+    a = [int(hexc[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(target[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def render_topology(theme="dark"):
+    p = PALETTES[theme]
+    s = 34
+    ox, oy = 600, 372
+    cos30 = 0.8660254
+
+    def P(x, y, z):
+        return (ox + (x - y) * cos30 * s, oy + (x + y) * 0.5 * s - z * s)
+
+    def poly(pts, fill, extra=""):
+        d = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+        return f'  <polygon points="{d}" fill="{fill}"{extra}/>'
+
+    def face(pts, fill, opacity=1.0):
+        return poly(pts, fill, f' stroke="{p["bg1"]}" stroke-opacity=".35" stroke-width=".8" fill-opacity="{opacity}"')
+
+    def box(x, y, w, d, h, color, z0=0.0, opacity=1.0):
+        hw, hd = w / 2, d / 2
+        top = [P(x - hw, y - hd, z0 + h), P(x + hw, y - hd, z0 + h),
+               P(x + hw, y + hd, z0 + h), P(x - hw, y + hd, z0 + h)]
+        right = [P(x + hw, y - hd, z0 + h), P(x + hw, y + hd, z0 + h),
+                 P(x + hw, y + hd, z0), P(x + hw, y - hd, z0)]
+        front = [P(x - hw, y + hd, z0 + h), P(x + hw, y + hd, z0 + h),
+                 P(x + hw, y + hd, z0), P(x - hw, y + hd, z0)]
+        return "\n".join([
+            face(front, _mix(color, "#000000", 0.24 if theme == "light" else 0.32), opacity),
+            face(right, _mix(color, "#000000", 0.10 if theme == "light" else 0.16), opacity),
+            face(top, _mix(color, "#FFFFFF", 0.30), opacity),
+        ])
+
+    def rhombus(x, y, w, d, z, fill, opacity):
+        pts = [P(x - w / 2, y - d / 2, z), P(x + w / 2, y - d / 2, z),
+               P(x + w / 2, y + d / 2, z), P(x - w / 2, y + d / 2, z)]
+        return poly(pts, fill, f' fill-opacity="{opacity}" stroke="{fill}" stroke-opacity=".45" stroke-width=".8"')
+
+    def plate_faces():
+        w, d, h, z0 = 12, 9, 0.35, -0.35
+        hw, hd = w / 2, d / 2
+        top = [P(-hw, -hd, 0), P(hw, -hd, 0), P(hw, hd, 0), P(-hw, hd, 0)]
+        right = [P(hw, -hd, 0), P(hw, hd, 0), P(hw, hd, z0), P(hw, -hd, z0)]
+        front = [P(-hw, hd, 0), P(hw, hd, 0), P(hw, hd, z0), P(-hw, hd, z0)]
+        if theme == "dark":
+            c_top, c_right, c_front = "#0A1830", "#071323", "#050D18"
+        else:
+            c_top, c_right, c_front = "#FFFFFF", "#E9F3FB", "#D9E9F6"
+        return "\n".join([
+            poly(front, c_front, f' stroke="{p["bg1"]}" stroke-opacity=".4" stroke-width=".8"'),
+            poly(right, c_right, f' stroke="{p["bg1"]}" stroke-opacity=".4" stroke-width=".8"'),
+            poly(top, c_top, f' stroke="{p["stroke"]}" stroke-opacity=".7" stroke-width="1"'),
+        ])
+
+    pillars = [(i, -4.6 + i * 2.3, 1.05 + i * 0.42, p[BRAND[i % 4]])
+               for i in range(5)]
+    names = ["SENSING", "SUPERVISION", "API", "INTERFACE", "DELIVERY"]
+
+    grid = []
+    for gx in range(-6, 7):
+        a, b = P(gx, -4.5, 0.02), P(gx, 4.5, 0.02)
+        grid.append(f'  <path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}" stroke="{p["cyan"]}" stroke-opacity=".13" stroke-width=".6"/>')
+    for gy in range(-4, 5):
+        a, b = P(-6, gy, 0.02), P(6, gy, 0.02)
+        grid.append(f'  <path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}" stroke="{p["cyan"]}" stroke-opacity=".13" stroke-width=".6"/>')
+
+    tops = [P(x, 0.6, h) for _, x, h, _ in pillars]
+    link_path = "M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in tops)
+    links = (
+        f'  <path d="{link_path}" fill="none" stroke="{p["cyan"]}" stroke-opacity=".45" stroke-width="1.4"/>\n'
+        f'  <path d="{link_path}" fill="none" stroke="{p["cyan"]}" stroke-width="1.5" stroke-dasharray="7 9">\n'
+        f'    <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.8s" repeatCount="indefinite"/>\n'
+        f'  </path>'
+    )
+
+    packets = []
+    for i, delay in enumerate((0, 2.0, 4.0)):
+        packets.append(
+            f'  <g opacity=".95">\n'
+            f'    <animateMotion dur="6s" begin="{delay}s" repeatCount="indefinite" path="{link_path}"/>\n'
+            f'    <circle r="7" fill="{p["green"]}" fill-opacity=".16"/>\n'
+            f'    <circle r="3" fill="{p["green"]}"/>\n'
+            f'  </g>'
+        )
+
+    labels = []
+    for i, x, h, color in pillars:
+        px, py = P(x, 1.35, 0)
+        labels.append(
+            f'  <text x="{px:.1f}" y="{py + 16:.1f}" text-anchor="middle" fill="{color}" '
+            f'font-family="{MONO}" font-size="9" font-weight="700" letter-spacing=".6">{i + 1:02d}</text>\n'
+            f'  <text x="{px:.1f}" y="{py + 29:.1f}" text-anchor="middle" fill="{p["faint"]}" '
+            f'font-family="{MONO}" font-size="7.6" letter-spacing=".7">{names[i]}</text>'
+        )
+
+    cx, cy = 0.2, 0.5
+    cloud_anchor = P(cx, cy, 4.05)
+    beams = (
+        f'  <path d="M{cloud_anchor[0]:.1f} {cloud_anchor[1]:.1f}L{tops[2][0]:.1f} {tops[2][1]:.1f}" '
+        f'fill="none" stroke="{p["cyan"]}" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 7">\n'
+        f'    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.4s" repeatCount="indefinite"/>\n'
+        f'  </path>\n'
+        f'  <path d="M{cloud_anchor[0]:.1f} {cloud_anchor[1]:.1f}L{tops[4][0]:.1f} {tops[4][1]:.1f}" '
+        f'fill="none" stroke="{p["green"]}" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="4 7">\n'
+        f'    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.9s" repeatCount="indefinite"/>\n'
+        f'  </path>'
+    )
+    cloud_color = p["blue"] if theme == "light" else p["cyan"]
+    cloud = (
+        f'  <g>\n'
+        f'    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" '
+        f'dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>\n'
+        + rhombus(cx, cy, 5.0, 3.2, 4.10, cloud_color, ".06") + "\n"
+        + rhombus(cx, cy, 4.2, 2.7, 4.42, cloud_color, ".10") + "\n"
+        + rhombus(cx, cy, 3.4, 2.2, 4.72, cloud_color, ".18") + "\n"
+        + rhombus(cx, cy, 2.4, 1.6, 5.00, cloud_color, ".30") + "\n"
+        f'  </g>'
+    )
+
+    particles = []
+    for i, (px, py, dur) in enumerate([(180, 470, 5), (300, 505, 6.5), (880, 460, 5.8),
+                                       (1010, 500, 7.2), (700, 520, 6.2), (420, 440, 7.8)]):
+        particles.append(
+            f'  <circle cx="{px}" cy="{py}" r="{1.6 + (i % 3) * .5}" fill="{p["cyan"]}" opacity=".2">\n'
+            f'    <animate attributeName="opacity" values=".08;.45;.08" dur="{dur}s" repeatCount="indefinite"/>\n'
+            f'  </circle>'
+        )
+
+    body = (
+        f'  <defs>\n'
+        f'    <radialGradient id="tglow" cx="0" cy="0" r="1" gradientTransform="translate(600 398) scale(400 96)" gradientUnits="userSpaceOnUse">\n'
+        f'      <stop stop-color="{p["cyan"]}" stop-opacity=".22"/>\n'
+        f'      <stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/>\n'
+        f'    </radialGradient>\n'
+        f'  </defs>\n'
+        f'  <ellipse cx="600" cy="398" rx="400" ry="96" fill="url(#tglow)"/>\n'
+        f'  <text x="34" y="34" fill="{p["dim"]}" font-family="{MONO}" font-size="9" letter-spacing="1.8">'
+        f'TOPOLOGIE // VUE ISOMÉTRIQUE</text>\n'
+        f'  <text x="1166" y="34" text-anchor="end" fill="{p["dim"]}" font-family="{MONO}" font-size="9" '
+        f'letter-spacing="1.4">05 ÉTAGES · 01 CLOUD</text>\n'
+        + "\n".join(particles) + "\n"
+        + plate_faces() + "\n"
+        + "\n".join(grid) + "\n"
+        + beams + "\n"
+        + "\n".join(box(x, 0.6, 1.1, 1.1, h, color) for _, x, h, color in pillars) + "\n"
+        + links + "\n" + cloud + "\n"
+        + f'  <text x="748" y="208" fill="{p["muted"]}" '
+        f'font-family="{MONO}" font-size="8.5" letter-spacing="2">CLOUD · IA</text>\n'
+        + "\n".join(labels) + "\n"
+        + "\n".join(packets)
+    )
+    return _shell(1200, 560, p, "Topologie du système en isométrie 3D", body)

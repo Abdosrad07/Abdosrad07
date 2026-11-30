@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Topologie 3D · Abdosrad07</title>
+<meta name="description" content="Topologie réseau 3D interactive : capteurs Arduino, supervision Python, API FastAPI, interface React, livraison Docker, cloud & IA." />
+<meta property="og:title" content="Topologie 3D · Abdosrad07" />
+<meta property="og:description" content="Du capteur Arduino au cloud, en volume. Glissez, zoomez, cliquez un nœud." />
+<meta property="og:image" content="https://raw.githubusercontent.com/Abdosrad07/Abdosrad07/main/assets/social-preview.png" />
+<meta name="theme-color" content="#060F1C" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1B33'/%3E%3Cpath d='M8 20l8-4 8 4-8 4z' fill='%2335DDF5'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg1: #060F1C;
+    --bg2: #0B1B33;
+    --ink: #F1F7FF;
+    --muted: #8FA6BF;
+    --dim: #7290A9;
+    --line: rgba(53, 221, 245, .22);
+    --glass: rgba(6, 15, 28, .72);
+    --accent: #35DDF5;
+    --accent2: #46E6A5;
+    --shadow: 0 18px 60px rgba(0, 0, 0, .45);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "JetBrains Mono", monospace;
+  }
+  [data-theme="light"] {
+    --bg1: #F7FBFF;
+    --bg2: #E6F1FA;
+    --ink: #0B1B33;
+    --muted: #4A6076;
+    --dim: #5F7589;
+    --line: rgba(8, 145, 178, .25);
+    --glass: rgba(255, 255, 255, .76);
+    --accent: #0891B2;
+    --accent2: #0E9F6E;
+    --shadow: 0 18px 60px rgba(11, 27, 51, .14);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 18% 0%, var(--bg2), transparent 60%),
+      radial-gradient(900px 600px at 85% 100%, var(--bg2), transparent 55%),
+      var(--bg1);
+    color: var(--ink);
+    font-family: var(--mono);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .35) 100%);
+  }
+  [data-theme="light"] .vignette { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(11, 27, 51, .06) 100%); }
+
+  .hud { position: fixed; z-index: 10; left: 0; right: 0; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; pointer-events: none; }
+  .hud.top { top: 0; }
+  .hud.bottom { bottom: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 10.5px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+  .brand b { color: var(--ink); letter-spacing: 2.5px; font-weight: 700; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 12px var(--accent2); animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  .sep { color: var(--dim); }
+
+  .actions { display: flex; gap: 8px; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end; }
+  .actions button, .actions a {
+    font: inherit; font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); background: var(--glass); border: 1px solid var(--line);
+    border-radius: 999px; padding: 9px 14px; cursor: pointer; text-decoration: none;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: color .2s, border-color .2s, transform .2s;
+  }
+  .actions button:hover, .actions a:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-1px); }
+  .actions button:focus-visible, .actions a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .panel {
+    position: fixed; z-index: 12; left: 24px; bottom: 64px; width: 330px; max-width: calc(100vw - 48px);
+    background: var(--glass); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px 20px 16px; box-shadow: var(--shadow);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: opacity .25s, transform .25s;
+  }
+  .panel .kicker { font-size: 8.5px; letter-spacing: 2.6px; color: var(--dim); text-transform: uppercase; }
+  .panel h1 { margin: 8px 0 2px; font-size: 17px; letter-spacing: .6px; font-weight: 700; }
+  .panel .stack { font-size: 10px; letter-spacing: 1.2px; color: var(--accent); text-transform: uppercase; }
+  .panel p { margin: 12px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--muted); letter-spacing: .2px; }
+  .panel.swap { opacity: .25; transform: translateY(4px); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 8px; letter-spacing: 1.6px; color: var(--dim); }
+  .legend span { display: flex; gap: 6px; align-items: center; }
+  .legend b { color: var(--accent); font-weight: 700; }
+
+  .hint { display: flex; gap: 18px; font-size: 8.5px; letter-spacing: 2px; color: var(--dim); }
+  .hint span { display: flex; align-items: center; gap: 6px; }
+  .hint i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; font-style: normal; }
+
+  .nlabel {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 1.6px; text-align: center;
+    color: var(--muted); pointer-events: none; user-select: none; white-space: nowrap;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+  }
+  [data-theme="light"] .nlabel { text-shadow: 0 1px 8px rgba(255, 255, 255, .8); }
+  .nlabel b { display: block; color: var(--accent); font-size: 9px; letter-spacing: 2px; }
+  .nlabel i { display: none; font-style: normal; font-size: 8px; color: var(--muted); letter-spacing: 1.4px; margin-top: 3px; }
+  .nlabel.on i { display: block; }
+
+  #fallback {
+    position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 24px;
+    background: var(--bg1); text-align: center;
+  }
+  #fallback.show { display: grid; }
+  #fallback div { max-width: 460px; }
+  #fallback h2 { font-size: 16px; letter-spacing: 1px; margin: 0 0 10px; }
+  #fallback p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  #fallback a { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .hud { padding: 14px 16px; }
+    .brand { font-size: 9px; letter-spacing: 2px; }
+    .panel { left: 16px; right: 16px; bottom: 56px; width: auto; padding: 14px 16px; }
+    .panel p { font-size: 11px; }
+    .hint { display: none; }
+    .legend { display: none; }
+    .actions button, .actions a { padding: 8px 11px; font-size: 8.5px; letter-spacing: 1.5px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body data-theme="dark">
+<canvas id="scene" aria-label="Topologie réseau 3D interactive"></canvas>
+<div class="vignette"></div>
+
+<header class="hud top">
+  <div class="brand"><span class="dot"></span><span><b>ABDOSRAD07</b> <span class="sep">//</span> TOPOLOGIE 3D</span></div>
+  <div class="actions">
+    <button id="theme" title="Basculer clair / sombre">THÈME</button>
+    <button id="reset" title="Réinitialiser la caméra">RÉINITIALISER</button>
+    <a href="https://github.com/Abdosrad07" target="_blank" rel="noopener">GITHUB ↗</a>
+  </div>
+</header>
+
+<aside class="panel" id="panel" aria-live="polite">
+  <div class="kicker">SÉLECTION</div>
+  <h1 id="p-name">Vue d'ensemble</h1>
+  <div class="stack" id="p-stack">05 ÉTAGES · 01 CLOUD</div>
+  <p id="p-desc">Faites glisser pour tourner, molette pour zoomer. Cliquez un nœud pour lire son rôle dans la chaîne.</p>
+</aside>
+
+<footer class="hud bottom">
+  <div class="legend">
+    <span><b>01</b>SENSING</span><span><b>02</b>SUPERVISION</span><span><b>03</b>API</span><span><b>04</b>INTERFACE</span><span><b>05</b>DELIVERY</span>
+  </div>
+  <div class="hint"><span><i></i>GLISSER · TOURNER</span><span><i></i>MOLETTE · ZOOMER</span><span><i></i>CLIC · DÉTAIL</span></div>
+</footer>
+
+<div id="fallback">
+  <div>
+    <h2>WebGL indisponible</h2>
+    <p>Ce navigateur ne peut pas afficher la scène 3D. Le rendu statique reste lisible sur le profil :
+      <a href="https://github.com/Abdosrad07/Abdosrad07#topologie-3d">topologie isométrique</a>.</p>
+  </div>
+</div>
+
+<noscript>
+  <p style="position:fixed;inset:0;display:grid;place-items:center;background:#060F1C;color:#F1F7FF;font-family:monospace;z-index:40">
+    La scène 3D nécessite JavaScript.
+  </p>
+</noscript>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const NODES = [
+  { id: 'sensing', idx: '01', name: 'SENSING', stack: 'Arduino Uno · UART', color: 0x35ddf5,
+    x: -8.4, z: -0.2, h: 1.7,
+    desc: "Un nœud Arduino Uno émet des trames structurées en UART. C'est le point d'entrée de la chaîne : la donnée naît au capteur." },
+  { id: 'supervision', idx: '02', name: 'SUPERVISION', stack: 'Python · pySerial', color: 0x46e6a5,
+    x: -5.0, z: 0.6, h: 2.4,
+    desc: "Python détecte les frontières de trame, alimente un buffer circulaire, calcule une moyenne glissante et déclenche des alertes par seuil." },
+  { id: 'api', idx: '03', name: 'API', stack: 'FastAPI · OpenAPI', color: 0x3978ff,
+    x: -1.6, z: -0.3, h: 3.0,
+    desc: "FastAPI expose l'état courant et l'historique, documenté par OpenAPI. Une source unique de vérité pour toutes les interfaces." },
+  { id: 'interface', idx: '04', name: 'INTERFACE', stack: 'React · Vite · PWA', color: 0xf5b83d,
+    x: 1.9, z: 0.8, h: 2.2,
+    desc: "React affiche valeur, tendance et seuils en temps réel, et se sert en PWA là où la connexion manque." },
+  { id: 'delivery', idx: '05', name: 'DELIVERY', stack: 'Docker · Actions', color: 0x35ddf5,
+    x: 5.4, z: 0.0, h: 3.4,
+    desc: "Docker et GitHub Actions rendent chaque livraison reproductible : une commande, un environnement identique, zéro surprise." },
+  { id: 'cloud', idx: 'Σ', name: 'CLOUD · IA', stack: 'Gemini · FAISS', color: 0x46e6a5,
+    x: -2.6, z: -3.0, y: 5.3, r: 1.55,
+    desc: "La couche IA et cloud : RAG FAISS + Gemini pour SupOneAI, agents vocaux, modèles calibrés. Elle alimente les étages du dessous." },
+];
+
+const THEME = {
+  dark:  { bg: 0x060f1c, grid: [0x1c3550, 0x0e2033], bloom: 0.62 },
+  light: { bg: 0xf7fbff, grid: [0xc9dceb, 0xe3eef8], bloom: 0.16 },
+};
+
+const canvas = document.getElementById('scene');
+const panel = document.getElementById('panel');
+const pName = document.getElementById('p-name');
+const pStack = document.getElementById('p-stack');
+const pDesc = document.getElementById('p-desc');
+const fallback = document.getElementById('fallback');
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
+const HOME = { pos: new THREE.Vector3(11.2, 9.0, 14.2), target: new THREE.Vector3(0, 1.5, 0) };
+camera.position.copy(HOME.pos);
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  fallback.classList.add('show');
+  throw err;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.98;
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+labelRenderer.domElement.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2';
+document.body.appendChild(labelRenderer.domElement);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 7;
+controls.maxDistance = 30;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.minPolarAngle = Math.PI * 0.12;
+controls.target.copy(HOME.target);
+controls.autoRotate = !reduceMotion;
+controls.autoRotateSpeed = 0.5;
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), THEME.dark.bloom, 0.55, 0.82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.background = new THREE.Color(THEME.dark.bg);
+scene.fog = new THREE.Fog(THEME.dark.bg, 24, 52);
+
+const hemi = new THREE.HemisphereLight(0x9fd8ff, 0x081018, 0.55);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 1.05);
+key.position.set(9, 15, 11);
+scene.add(key);
+const rimCyan = new THREE.PointLight(0x35ddf5, 38, 40, 2);
+rimCyan.position.set(-9, 6, 7);
+scene.add(rimCyan);
+const rimGreen = new THREE.PointLight(0x46e6a5, 22, 34, 2);
+rimGreen.position.set(9, 5, -6);
+scene.add(rimGreen);
+
+let grid = new THREE.GridHelper(38, 38, THEME.dark.grid[0], THEME.dark.grid[1]);
+grid.material.transparent = true;
+grid.material.opacity = 0.42;
+grid.position.y = 0.001;
+scene.add(grid);
+
+const dustGeo = new THREE.BufferGeometry();
+const dustCount = 260;
+const dustPos = new Float32Array(dustCount * 3);
+for (let i = 0; i < dustCount; i++) {
+  dustPos[i * 3] = (Math.random() - 0.5) * 34;
+  dustPos[i * 3 + 1] = Math.random() * 10 + 0.2;
+  dustPos[i * 3 + 2] = (Math.random() - 0.5) * 26;
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  color: 0x35ddf5, size: 0.045, transparent: true, opacity: 0.5, depthWrite: false,
+}));
+scene.add(dust);
+
+const pickables = [];
+const nodeById = {};
+const cubes = [];
+
+function label(idx, name, always) {
+  const el = document.createElement('div');
+  el.className = 'nlabel' + (always ? ' on' : '');
+  el.innerHTML = `<b>${idx}</b><i>${name}</i>`;
+  const obj = new CSS2DObject(el);
+  obj.element = el;
+  return obj;
+}
+
+NODES.forEach((n, ni) => {
+  nodeById[n.id] = n;
+  if (n.id === 'cloud') {
+    const group = new THREE.Group();
+    group.position.set(n.x, n.y, n.z);
+
+    const blobs = [
+      [0, 0, 0, 1.18],
+      [0.9, 0.22, 0.18, 0.82],
+      [-0.8, 0.12, -0.2, 0.76],
+      [0.12, 0.6, -0.55, 0.62],
+    ];
+    let hitMesh;
+    blobs.forEach(([bx, by, bz, br], i) => {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(br, 28, 20),
+        new THREE.MeshStandardMaterial({
+          color: n.color, transparent: true, opacity: 0.19,
+          roughness: 0.18, metalness: 0.35, depthWrite: false,
+          emissive: n.color, emissiveIntensity: 0.4,
+        })
+      );
+      mesh.position.set(bx, by, bz);
+      group.add(mesh);
+      if (i === 0) hitMesh = mesh;
+    });
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 20, 16),
+      new THREE.MeshBasicMaterial({ color: 0xd9fffb, transparent: true, opacity: 0.75 })
+    );
+    group.add(core);
+
+    const cloudLabel = label('Σ', 'CLOUD · IA', true);
+    cloudLabel.position.set(0, 1.95, 0);
+    group.add(cloudLabel);
+    n.labelEl = cloudLabel.element;
+    n.floating = true;
+
+    scene.add(group);
+    n.group = group;
+    hitMesh.userData.node = n;
+    pickables.push(hitMesh);
+    return;
+  }
+
+  const w = 1.7 + (n.h % 1) * 0.15;
+  const geo = new THREE.BoxGeometry(w, n.h, w);
+  const mat = new THREE.MeshStandardMaterial({
+    color: n.color, roughness: 0.32, metalness: 0.35,
+    emissive: n.color, emissiveIntensity: 0.09,
+  });
+  const cube = new THREE.Mesh(geo, mat);
+  cube.position.set(n.x, n.h / 2, n.z);
+  cube.userData.node = n;
+  cube.userData.baseEmissive = 0.09;
+
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geo),
+    new THREE.LineBasicMaterial({
+      color: new THREE.Color(n.color).lerp(new THREE.Color(0xffffff), 0.4),
+      transparent: true, opacity: 0.9,
+    })
+  );
+  cube.add(edges);
+  scene.add(cube);
+  pickables.push(cube);
+  cubes.push(cube);
+
+  const cubeLabel = label(n.idx, n.name);
+  cubeLabel.position.set(n.x, n.h + 0.55 + (ni % 2) * 0.55, n.z);
+  scene.add(cubeLabel);
+  n.labelEl = cubeLabel.element;
+  n.mesh = cube;
+});
+
+const linkMat = new THREE.LineDashedMaterial({
+  color: 0x35ddf5, transparent: true, opacity: 0.55, dashSize: 0.32, gapSize: 0.26,
+});
+const pac = [];
+
+function link(from, to, color, count = 2) {
+  const a = new THREE.Vector3(from.x, from.h !== undefined ? from.h + 0.12 : from.y - 0.9, from.z);
+  const b = new THREE.Vector3(to.x, to.h !== undefined ? to.h + 0.12 : to.y, to.z);
+  const mid = a.clone().lerp(b, 0.5);
+  mid.y += Math.max(0.5, a.distanceTo(b) * 0.14);
+  const curve = new THREE.CatmullRomCurve3([a, mid, b]);
+
+  const points = curve.getPoints(56);
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), linkMat);
+  line.computeLineDistances();
+  scene.add(line);
+
+  for (let i = 0; i < count; i++) {
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.095, 12, 12),
+      new THREE.MeshBasicMaterial({ color })
+    );
+    scene.add(dot);
+    pac.push({ mesh: dot, curve, t: i / count, speed: 0.055 + Math.random() * 0.035 });
+  }
+}
+
+for (let i = 0; i < 4; i++) link(NODES[i], NODES[i + 1], i % 2 ? 0x46e6a5 : 0x35ddf5);
+link(NODES[5], NODES[2], 0x35ddf5, 3);
+link(NODES[5], NODES[4], 0x46e6a5, 2);
+
+function showNode(n) {
+  NODES.forEach((m) => { if (m.labelEl && !m.floating) m.labelEl.classList.remove('on'); });
+  if (n && n.labelEl) n.labelEl.classList.add('on');
+  panel.classList.add('swap');
+  setTimeout(() => {
+    pName.textContent = n ? `${n.idx} · ${n.name}` : "Vue d'ensemble";
+    pStack.textContent = n ? n.stack : '05 ÉTAGES · 01 CLOUD';
+    pDesc.textContent = n ? n.desc
+      : "Faites glisser pour tourner, molette pour zoomer. Cliquez un nœud pour lire son rôle dans la chaîne.";
+    panel.classList.remove('swap');
+  }, 120);
+}
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let down = null;
+
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+  down = null;
+  if (moved > 6) return;
+  pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  showNode(hit ? hit.object.userData.node : null);
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(pointer, camera);
+  canvas.style.cursor = raycaster.intersectObjects(pickables, false).length ? 'pointer' : 'grab';
+});
+
+let idleTimer;
+controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(idleTimer); });
+controls.addEventListener('end', () => {
+  if (reduceMotion) return;
+  idleTimer = setTimeout(() => { controls.autoRotate = true; }, 7000);
+});
+
+const themeBtn = document.getElementById('theme');
+function applyTheme(name) {
+  document.body.dataset.theme = name;
+  const t = THEME[name];
+  scene.background.setHex(t.bg);
+  scene.fog.color.setHex(t.bg);
+  grid.material.opacity = name === 'dark' ? 0.42 : 0.6;
+  const gridColors = grid.geometry.attributes.color;
+  for (let i = 0; i < gridColors.count; i++) {
+    const c = new THREE.Color(i % 2 ? t.grid[0] : t.grid[1]);
+    gridColors.setXYZ(i, c.r, c.g, c.b);
+  }
+  gridColors.needsUpdate = true;
+  bloom.strength = t.bloom;
+  document.querySelector('meta[name="theme-color"]').content = name === 'dark' ? '#060F1C' : '#F7FBFF';
+}
+themeBtn.addEventListener('click', () => {
+  applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+if (new URLSearchParams(location.search).get('theme') === 'light') applyTheme('light');
+
+document.getElementById('reset').addEventListener('click', () => {
+  camera.position.copy(HOME.pos);
+  controls.target.copy(HOME.target);
+  controls.update();
+  showNode(null);
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  const t = clock.getElapsedTime();
+  if (nodeById.cloud.group) {
+    nodeById.cloud.group.position.y = nodeById.cloud.y + Math.sin(t * 0.7) * 0.16;
+    nodeById.cloud.group.rotation.y = t * 0.12;
+  }
+  cubes.forEach((c, i) => {
+    c.material.emissiveIntensity = 0.07 + (Math.sin(t * 0.9 + i) + 1) * 0.03;
+  });
+  for (const p of pac) {
+    p.t = (p.t + p.speed * 0.016) % 1;
+    p.mesh.position.copy(p.curve.getPointAt(p.t));
+  }
+  dust.rotation.y = t * 0.012;
+  controls.update();
+  composer.render();
+  labelRenderer.render(scene, camera);
+  window.__sceneReady = true;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+<script>
+  setTimeout(() => {
+    if (!window.__sceneReady) document.getElementById('fallback').classList.add('show');
+  }, 9000);
+</script>
+</body>
+</html>
