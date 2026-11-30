@@ -121,11 +121,14 @@
 
   @media (max-width: 760px) {
     .hud { padding: 14px 16px; }
+    .hud.top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .brand { font-size: 9px; letter-spacing: 2px; }
-    .panel { left: 16px; right: 16px; bottom: 56px; width: auto; padding: 14px 16px; }
+    .actions { justify-content: flex-start; }
+    .panel { left: 16px; right: 16px; bottom: 20px; width: auto; max-width: none; padding: 14px 16px; }
     .panel p { font-size: 11px; }
     .hint { display: none; }
     .legend { display: none; }
+    .cloud-label { display: none; }
     .actions button, .actions a { padding: 8px 11px; font-size: 8.5px; letter-spacing: 1.5px; }
   }
 </style>
@@ -226,7 +229,11 @@ const fallback = document.getElementById('fallback');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
 const HOME = { pos: new THREE.Vector3(11.2, 9.0, 14.2), target: new THREE.Vector3(0, 1.5, 0) };
-camera.position.copy(HOME.pos);
+const ASPECT = innerWidth / innerHeight;
+const HOME_POS_LEN = HOME.pos.length();
+const FIT_DIST = 17.5 / (2 * Math.tan(THREE.MathUtils.degToRad(21)) * ASPECT);
+const HOME_DIST = Math.max(1, FIT_DIST / HOME_POS_LEN);
+camera.position.copy(HOME.pos).multiplyScalar(HOME_DIST);
 
 let renderer;
 try {
@@ -249,7 +256,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 7;
-controls.maxDistance = 30;
+controls.maxDistance = 20.5 * HOME_DIST + 12;
 controls.maxPolarAngle = Math.PI * 0.48;
 controls.minPolarAngle = Math.PI * 0.12;
 controls.target.copy(HOME.target);
@@ -310,6 +317,8 @@ function label(idx, name, always) {
   return obj;
 }
 
+const cloudBlobMats = [];
+let cloudCoreMat;
 NODES.forEach((n, ni) => {
   nodeById[n.id] = n;
   if (n.id === 'cloud') {
@@ -324,14 +333,13 @@ NODES.forEach((n, ni) => {
     ];
     let hitMesh;
     blobs.forEach(([bx, by, bz, br], i) => {
-      const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(br, 28, 20),
-        new THREE.MeshStandardMaterial({
-          color: n.color, transparent: true, opacity: 0.19,
-          roughness: 0.18, metalness: 0.35, depthWrite: false,
-          emissive: n.color, emissiveIntensity: 0.4,
-        })
-      );
+      const mat = new THREE.MeshStandardMaterial({
+        color: n.color, transparent: true, opacity: 0.19,
+        roughness: 0.18, metalness: 0.35, depthWrite: false,
+        emissive: n.color, emissiveIntensity: 0.4,
+      });
+      cloudBlobMats.push(mat);
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(br, 28, 20), mat);
       mesh.position.set(bx, by, bz);
       group.add(mesh);
       if (i === 0) hitMesh = mesh;
@@ -340,10 +348,12 @@ NODES.forEach((n, ni) => {
       new THREE.SphereGeometry(0.22, 20, 16),
       new THREE.MeshBasicMaterial({ color: 0xd9fffb, transparent: true, opacity: 0.75 })
     );
+    cloudCoreMat = core.material;
     group.add(core);
 
     const cloudLabel = label('Σ', 'CLOUD · IA', true);
     cloudLabel.position.set(0, 1.95, 0);
+    cloudLabel.element.classList.add('cloud-label');
     group.add(cloudLabel);
     n.labelEl = cloudLabel.element;
     n.floating = true;
@@ -471,6 +481,12 @@ function applyTheme(name) {
     gridColors.setXYZ(i, c.r, c.g, c.b);
   }
   gridColors.needsUpdate = true;
+  for (const m of cloudBlobMats) {
+    m.opacity = name === 'dark' ? 0.19 : 0.34;
+    m.emissiveIntensity = name === 'dark' ? 0.4 : 0.7;
+  }
+  cloudCoreMat.color.setHex(name === 'dark' ? 0xd9fffb : 0x0f8f70);
+  cloudCoreMat.opacity = name === 'dark' ? 0.75 : 0.9;
   bloom.strength = t.bloom;
   document.querySelector('meta[name="theme-color"]').content = name === 'dark' ? '#060F1C' : '#F7FBFF';
 }
@@ -481,7 +497,7 @@ themeBtn.addEventListener('click', () => {
 if (new URLSearchParams(location.search).get('theme') === 'light') applyTheme('light');
 
 document.getElementById('reset').addEventListener('click', () => {
-  camera.position.copy(HOME.pos);
+  camera.position.copy(HOME.pos).multiplyScalar(HOME_DIST);
   controls.target.copy(HOME.target);
   controls.update();
   showNode(null);
