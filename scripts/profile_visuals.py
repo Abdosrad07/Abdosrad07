@@ -120,6 +120,39 @@ def render_languages(langs, theme="dark"):
     return _shell(920, 320, p, "Répartition des langages du code public", body)
 
 
+def render_streak(s, theme="dark"):
+    p = PALETTES[theme]
+    cells_data = [
+        (s["current"], "SÉRIE ACTUELLE", s["current_range"], "cyan"),
+        (s["best"], "MEILLEURE SÉRIE", s["best_range"], "green"),
+        (s["active_days"], "JOURS ACTIFS", "SUR 365 JOURS", "blue"),
+    ]
+    cells = []
+    for i, (value, label, sub, key) in enumerate(cells_data):
+        cx = 180 + i * 280
+        cells.append(
+            f'  <text x="{cx}" y="104" text-anchor="middle" fill="{p[key]}" font-family="{MONO}" '
+            f'font-size="42" font-weight="800">{esc(value)}</text>\n'
+            f'  <rect x="{cx - 14}" y="116" width="28" height="3" rx="1.5" fill="{p[key]}" opacity=".85"/>\n'
+            f'  <text x="{cx}" y="140" text-anchor="middle" fill="{p["dim"]}" font-family="{MONO}" '
+            f'font-size="9.5" letter-spacing="1.6">{label}</text>\n'
+            f'  <text x="{cx}" y="158" text-anchor="middle" fill="{p["muted"]}" font-family="{MONO}" '
+            f'font-size="9" letter-spacing=".8">{esc(sub)}</text>'
+        )
+    seps = "".join(
+        f'  <path d="M{320 + i * 280} 40V168" stroke="{p["stroke"]}" stroke-opacity=".8"/>'
+        for i in range(2)
+    )
+    body = (
+        f'  <text x="34" y="34" fill="{p["dim"]}" font-family="{MONO}" font-size="9" '
+        f'letter-spacing="1.8">SÉRIE DE CONTRIBUTIONS // 12 DERNIERS MOIS</text>\n'
+        f'  <text x="886" y="34" text-anchor="end" fill="{p["dim"]}" font-family="{MONO}" font-size="9" '
+        f'letter-spacing="1.4">{esc(s["total"])} CONTRIBUTIONS</text>\n'
+        + seps + "\n" + "\n".join(cells)
+    )
+    return _shell(920, 196, p, "Série de contributions", body)
+
+
 def render_changelog(items, theme="dark"):
     p = PALETTES[theme]
     rows = []

@@ -5,7 +5,7 @@ import os
 import urllib.request
 from datetime import datetime, timezone
 
-from profile_visuals import render_changelog, render_languages, render_stats
+from profile_visuals import render_changelog, render_languages, render_stats, render_streak
 
 LOGIN = "Abdosrad07"
 API = "https://api.github.com"
@@ -46,6 +46,57 @@ def french_date(value):
     return f"{dt.day} {MONTHS[dt.month - 1]} {dt.year}"
 
 
+def short_date(value):
+    dt = datetime.strptime(value[:10], "%Y-%m-%d")
+    return f"{dt.day} {MONTHS[dt.month - 1]}"
+
+
+def graphql(query):
+    req = urllib.request.Request(API + "/graphql", data=json.dumps({"query": query}).encode())
+    req.add_header("Content-Type", "application/json")
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)["data"]
+
+
+CALENDAR_QUERY = """
+query { user(login: "%s") { contributionsCollection {
+  contributionCalendar { totalContributions
+    weeks { contributionDays { date contributionCount } } } } } }
+""" % LOGIN
+
+
+def streak_data(days):
+    counts = [(d["date"], d["contributionCount"]) for d in days]
+    active = sum(1 for _, c in counts if c > 0)
+
+    best, best_range = 0, "—"
+    run, start = 0, None
+    for date, count in counts:
+        if count > 0:
+            run += 1
+            start = start or date
+            if run > best:
+                best, best_range = run, f"{short_date(start)} → {short_date(date)}"
+        else:
+            run, start = 0, None
+
+    end = len(counts) - 1
+    if end >= 0 and counts[end][1] == 0:
+        end -= 1
+    i, current = end, 0
+    while i >= 0 and counts[i][1] > 0:
+        current += 1
+        i -= 1
+    current_range = (f"{short_date(counts[i + 1][0])} → {short_date(counts[end][0])}"
+                     if current else "AUCUNE SÉRIE EN COURS")
+
+    return {"current": current, "current_range": current_range,
+            "best": best, "best_range": best_range, "active_days": active}
+
+
 def main():
     user = api(f"/users/{LOGIN}")
     repos = [r for r in api(f"/users/{LOGIN}/repos?per_page=100&sort=pushed")
@@ -76,6 +127,15 @@ def main():
         "updated": datetime.now(timezone.utc).strftime("%d/%m/%Y"),
     }
 
+    streak = None
+    try:
+        calendar = graphql(CALENDAR_QUERY)["user"]["contributionsCollection"]["contributionCalendar"]
+        days = [d for w in calendar["weeks"] for d in w["contributionDays"]]
+        streak = streak_data(days)
+        streak["total"] = calendar["totalContributions"]
+    except Exception as exc:
+        print("streak: graphql unavailable, keeping previous card —", exc)
+
     os.makedirs(OUT, exist_ok=True)
     for theme in ("dark", "light"):
         suffix = "" if theme == "dark" else "-light"
@@ -84,6 +144,8 @@ def main():
             f"languages{suffix}.svg": render_languages(percentages, theme),
             f"changelog{suffix}.svg": render_changelog(items, theme),
         }
+        if streak:
+            files[f"streak{suffix}.svg"] = render_streak(streak, theme)
         for name, content in files.items():
             with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
                 f.write(content)

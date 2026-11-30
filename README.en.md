@@ -376,7 +376,10 @@ Three engineering decisions, told without gloss.
 </p>
 
 <p align="center">
-  <img height="168" src="https://streak-stats.demolab.com?user=Abdosrad07&hide_border=true&background=07111F&stroke=18304B&ring=35DDF5&fire=46E6A5&currStreakNum=F1F7FF&sideNums=F1F7FF&currStreakLabel=35DDF5&sideLabels=B5C6D9&dates=7290A9" alt="Contribution streak" />
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/streak-light.svg" />
+    <img src="assets/generated/streak.svg" alt="Contribution streak: current, best, active days" width="78%" />
+  </picture>
 </p>
 
 <p align="center">
