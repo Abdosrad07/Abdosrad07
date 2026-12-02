@@ -9,17 +9,17 @@
   <rect width="920" height="196" rx="22" fill="url(#bg)"/>
   <rect x="1" y="1" width="918" height="194" rx="21" fill="none" stroke="#1C3550"/>
   <text x="34" y="34" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.8">SÉRIE DE CONTRIBUTIONS // 12 DERNIERS MOIS</text>
-  <text x="886" y="34" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4">400 CONTRIBUTIONS</text>
+  <text x="886" y="34" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4">484 CONTRIBUTIONS</text>
   <path d="M320 40V168" stroke="#1C3550" stroke-opacity=".8"/>  <path d="M600 40V168" stroke="#1C3550" stroke-opacity=".8"/>
-  <text x="180" y="104" text-anchor="middle" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="42" font-weight="800">1</text>
+  <text x="180" y="104" text-anchor="middle" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="42" font-weight="800">3</text>
   <rect x="166" y="116" width="28" height="3" rx="1.5" fill="#35DDF5" opacity=".85"/>
   <text x="180" y="140" text-anchor="middle" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">SÉRIE ACTUELLE</text>
-  <text x="180" y="158" text-anchor="middle" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing=".8">30 nov. → 30 nov.</text>
+  <text x="180" y="158" text-anchor="middle" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing=".8">30 nov. → 2 déc.</text>
   <text x="460" y="104" text-anchor="middle" fill="#46E6A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="42" font-weight="800">8</text>
   <rect x="446" y="116" width="28" height="3" rx="1.5" fill="#46E6A5" opacity=".85"/>
   <text x="460" y="140" text-anchor="middle" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">MEILLEURE SÉRIE</text>
   <text x="460" y="158" text-anchor="middle" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing=".8">21 août → 28 août</text>
-  <text x="740" y="104" text-anchor="middle" fill="#3978FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="42" font-weight="800">81</text>
+  <text x="740" y="104" text-anchor="middle" fill="#3978FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="42" font-weight="800">83</text>
   <rect x="726" y="116" width="28" height="3" rx="1.5" fill="#3978FF" opacity=".85"/>
   <text x="740" y="140" text-anchor="middle" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">JOURS ACTIFS</text>
   <text x="740" y="158" text-anchor="middle" fill="#8FA6BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing=".8">SUR 365 JOURS</text>
