@@ -8,7 +8,7 @@
   </defs>
   <rect width="1200" height="176" rx="22" fill="url(#bg)"/>
   <rect x="1" y="1" width="1198" height="174" rx="21" fill="none" stroke="#1C3550"/>
-  <text x="1160" y="30" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.6">AUTO · MAJ 05/12/2026</text>
+  <text x="1160" y="30" text-anchor="end" fill="#7290A9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.6">AUTO · MAJ 06/12/2026</text>
   <path d="M300 46V144" stroke="#1C3550" stroke-opacity=".8"/>  <path d="M600 46V144" stroke="#1C3550" stroke-opacity=".8"/>  <path d="M900 46V144" stroke="#1C3550" stroke-opacity=".8"/>
   <text x="150" y="94" text-anchor="middle" fill="#35DDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="46" font-weight="800" letter-spacing="1">25</text>
   <rect x="136" y="108" width="28" height="3" rx="1.5" fill="#35DDF5" opacity=".85"/>
