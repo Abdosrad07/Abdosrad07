@@ -10,28 +10,28 @@
   <rect x="1" y="1" width="1198" height="284" rx="21" fill="none" stroke="#D2E2F0"/>
   <text x="42" y="42" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="2">DERNIÈRES LIVRAISONS</text>
   <text x="1158" y="42" text-anchor="end" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4">AUTO · TOUTES LES 6 H</text>
-  <text x="42" y="86" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">4 déc. 2026</text>
-  <text x="176" y="86" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SpamGuard</text>
-  <text x="176" y="103" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3"> une application qui indique si un SMS est une arnaque</text>
+  <text x="42" y="86" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">8 déc. 2026</text>
+  <text x="176" y="86" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SIGIS</text>
+  <text x="176" y="103" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Gestion de la scolarité · client-serveur</text>
   <path d="M1120 82l6 6-6 6" stroke="#0891B2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
   <path d="M42 113H1158" stroke="#D2E2F0" stroke-opacity=".6"/>
-  <text x="42" y="130" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">3 déc. 2026</text>
-  <text x="176" y="130" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SupOneAI</text>
-  <text x="176" y="147" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Assistant RAG pour SUP'PTIC · Gemini + FAISS</text>
+  <text x="42" y="130" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">4 déc. 2026</text>
+  <text x="176" y="130" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SpamGuard</text>
+  <text x="176" y="147" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3"> une application qui indique si un SMS est une arnaque</text>
   <path d="M1120 126l6 6-6 6" stroke="#0E9F6E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
   <path d="M42 157H1158" stroke="#D2E2F0" stroke-opacity=".6"/>
-  <text x="42" y="174" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">2 déc. 2026</text>
-  <text x="176" y="174" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">abdourahim-digital-universe</text>
-  <text x="176" y="191" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">My personal digital universe — portfolio, projects, experiences, ideas an…</text>
+  <text x="42" y="174" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">3 déc. 2026</text>
+  <text x="176" y="174" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SupOneAI</text>
+  <text x="176" y="191" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Assistant RAG pour SUP'PTIC · Gemini + FAISS</text>
   <path d="M1120 170l6 6-6 6" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
   <path d="M42 201H1158" stroke="#D2E2F0" stroke-opacity=".6"/>
-  <text x="42" y="218" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">1 déc. 2026</text>
-  <text x="176" y="218" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">GeNeSy</text>
-  <text x="176" y="235" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Intelligent network management, security and automation platform powered …</text>
+  <text x="42" y="218" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">2 déc. 2026</text>
+  <text x="176" y="218" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">abdourahim-digital-universe</text>
+  <text x="176" y="235" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">My personal digital universe — portfolio, projects, experiences, ideas an…</text>
   <path d="M1120 214l6 6-6 6" stroke="#B45309" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
   <path d="M42 245H1158" stroke="#D2E2F0" stroke-opacity=".6"/>
-  <text x="42" y="262" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">27 nov. 2026</text>
-  <text x="176" y="262" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">SIGIS</text>
-  <text x="176" y="279" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Gestion de la scolarité · client-serveur</text>
+  <text x="42" y="262" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing=".8">1 déc. 2026</text>
+  <text x="176" y="262" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="12.5" font-weight="700">GeNeSy</text>
+  <text x="176" y="279" fill="#4A6076" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing=".3">Intelligent network management, security and automation platform powered …</text>
   <path d="M1120 258l6 6-6 6" stroke="#0891B2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 </svg>
