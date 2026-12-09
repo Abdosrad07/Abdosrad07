@@ -13,7 +13,7 @@
   <text x="150" y="94" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="46" font-weight="800" letter-spacing="1">25</text>
   <rect x="136" y="108" width="28" height="3" rx="1.5" fill="#0891B2" opacity=".85"/>
   <text x="150" y="136" text-anchor="middle" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing="1.8">DÉPÔTS PUBLICS</text>
-  <text x="450" y="94" text-anchor="middle" fill="#0E9F6E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="46" font-weight="800" letter-spacing="1">452</text>
+  <text x="450" y="94" text-anchor="middle" fill="#0E9F6E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="46" font-weight="800" letter-spacing="1">454</text>
   <rect x="436" y="108" width="28" height="3" rx="1.5" fill="#0E9F6E" opacity=".85"/>
   <text x="450" y="136" text-anchor="middle" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="10" letter-spacing="1.8">COMMITS PUBLICS</text>
   <text x="750" y="94" text-anchor="middle" fill="#2563EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="46" font-weight="800" letter-spacing="1">4</text>

@@ -10,19 +10,19 @@
   <rect x="1" y="1" width="918" height="318" rx="21" fill="none" stroke="#D2E2F0"/>
   <text x="40" y="40" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="2">LANGAGES // PART DU CODE PUBLIC</text>
   <circle cx="170" cy="176" r="60" fill="none" stroke="#D2E2F0" stroke-width="1"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#0891B2" stroke-width="26" stroke-linecap="round" stroke-dasharray="186.05 366.87" stroke-dashoffset="-0.00" transform="rotate(-90 170 176)"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#0E9F6E" stroke-width="26" stroke-linecap="round" stroke-dasharray="158.95 393.97" stroke-dashoffset="-188.55" transform="rotate(-90 170 176)"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#2563EB" stroke-width="26" stroke-linecap="round" stroke-dasharray="92.60 460.32" stroke-dashoffset="-350.00" transform="rotate(-90 170 176)"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#B45309" stroke-width="26" stroke-linecap="round" stroke-dasharray="45.60 507.32" stroke-dashoffset="-445.10" transform="rotate(-90 170 176)"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#7C3AED" stroke-width="26" stroke-linecap="round" stroke-dasharray="36.76 516.16" stroke-dashoffset="-493.20" transform="rotate(-90 170 176)"/>
-    <circle cx="170" cy="176" r="88" fill="none" stroke="#64748B" stroke-width="26" stroke-linecap="round" stroke-dasharray="17.96 534.96" stroke-dashoffset="-532.46" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#0891B2" stroke-width="26" stroke-linecap="round" stroke-dasharray="185.49 367.43" stroke-dashoffset="-0.00" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#0E9F6E" stroke-width="26" stroke-linecap="round" stroke-dasharray="158.95 393.97" stroke-dashoffset="-187.99" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#2563EB" stroke-width="26" stroke-linecap="round" stroke-dasharray="92.60 460.32" stroke-dashoffset="-349.45" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#B45309" stroke-width="26" stroke-linecap="round" stroke-dasharray="45.60 507.32" stroke-dashoffset="-444.55" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#7C3AED" stroke-width="26" stroke-linecap="round" stroke-dasharray="36.76 516.16" stroke-dashoffset="-492.65" transform="rotate(-90 170 176)"/>
+    <circle cx="170" cy="176" r="88" fill="none" stroke="#64748B" stroke-width="26" stroke-linecap="round" stroke-dasharray="18.51 534.41" stroke-dashoffset="-531.91" transform="rotate(-90 170 176)"/>
   <text x="170" y="168" text-anchor="middle" fill="#5F7589" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="8.5" letter-spacing="1.4">PYTHON</text>
-  <text x="170" y="196" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="24" font-weight="800">34,1 %</text>
+  <text x="170" y="196" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="24" font-weight="800">34,0 %</text>
   <circle cx="432" cy="82" r="4" fill="#0891B2"/>
   <text x="448" y="86" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11.5">Python</text>
-  <text x="880" y="86" text-anchor="end" fill="#3D5468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="700">34,1 %</text>
+  <text x="880" y="86" text-anchor="end" fill="#3D5468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="700">34,0 %</text>
   <rect x="448" y="95" width="432" height="4" rx="2" fill="#D2E2F0" opacity=".55"/>
-  <rect x="448" y="95" width="255.8" height="4" rx="2" fill="#0891B2" opacity=".9"/>
+  <rect x="448" y="95" width="255.0" height="4" rx="2" fill="#0891B2" opacity=".9"/>
   <circle cx="432" cy="115" r="4" fill="#0E9F6E"/>
   <text x="448" y="119" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11.5">JavaScript</text>
   <text x="880" y="119" text-anchor="end" fill="#3D5468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="700">29,2 %</text>
@@ -45,7 +45,7 @@
   <rect x="448" y="227" width="53.2" height="4" rx="2" fill="#7C3AED" opacity=".9"/>
   <circle cx="432" cy="247" r="4" fill="#64748B"/>
   <text x="448" y="251" fill="#0B1B33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11.5">Autres</text>
-  <text x="880" y="251" text-anchor="end" fill="#3D5468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="700">3,7 %</text>
+  <text x="880" y="251" text-anchor="end" fill="#3D5468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="700">3,8 %</text>
   <rect x="448" y="260" width="432" height="4" rx="2" fill="#D2E2F0" opacity=".55"/>
-  <rect x="448" y="260" width="27.8" height="4" rx="2" fill="#64748B" opacity=".9"/>
+  <rect x="448" y="260" width="28.5" height="4" rx="2" fill="#64748B" opacity=".9"/>
 </svg>
